@@ -1,5 +1,7 @@
 import React, { useEffect } from 'react';
+import { useLanguage } from '../context/LanguageContext';
 import Breadcrumb from '../components/common/Breadcrumb';
+import PageHero from '../components/common/PageHero';
 import SectionHeading from '../components/common/SectionHeading';
 import Button from '../components/common/Button';
 import { organisation } from '../data/organisation';
@@ -29,32 +31,23 @@ const valueIcons = {
 };
 
 const About = () => {
+  const { t } = useLanguage();
+
   useEffect(() => {
     document.title = "About Us | All Muslim Welfare Society India (AMWSI)";
   }, []);
 
   return (
-    <div className="bg-brand-subtle/30 min-h-screen">
+    <div className="bg-[#FBFCF7] min-h-screen">
       {/* Breadcrumb */}
-      <Breadcrumb items={[{ label: "About Us", path: "/about" }]} />
+      <Breadcrumb items={[{ label: t('nav.about'), path: "/about" }]} />
 
-      {/* Hero Banner */}
-      <section className="bg-brand-deep text-white py-16 sm:py-20 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-brand-dark/95 via-brand-deep to-brand-forest/90" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
-          <div className="max-w-3xl space-y-4">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-white/10 text-brand-gold border border-brand-gold/30">
-              Institutional Profile
-            </span>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold font-heading text-white tracking-tight leading-tight">
-              About All Muslim Welfare Society India
-            </h1>
-            <p className="text-base sm:text-lg text-brand-light/90 leading-relaxed">
-              Committed to promoting social welfare through education, public healthcare awareness, and grassroots community-focused welfare initiatives.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        badge={t('pages.about.badge')}
+        title={t('pages.about.title')}
+        subtitle={t('pages.about.subtitle')}
+        backgroundImage="/images/human-rights-day-felicitation-2018.jpg"
+      />
 
       {/* Section 2: Who We Are */}
       <section className="py-16 sm:py-20 bg-white border-b border-brand-border">
@@ -101,74 +94,193 @@ const About = () => {
       </section>
 
       {/* Section 3: Our History & Archival Background */}
-      <section className="py-16 sm:py-20 bg-brand-cream/40 border-b border-brand-border">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="max-w-3xl mx-auto text-center mb-12">
-            <span className="text-xs font-bold uppercase tracking-wider text-brand-forest block mb-2">
-              Origins & Background
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold font-heading text-brand-dark">
-              Our History & Grassroots Emergence
-            </h2>
-            <div className="w-12 h-1 bg-brand-gold mx-auto my-3 rounded-full" />
-            <p className="text-sm text-brand-secondaryText leading-relaxed">
-              Rooted in grassroots community engagement and civil advocacy for higher education and healthcare accessibility.
-            </p>
-          </div>
+      <section className="py-16 sm:py-24 mint-band border-b border-[#DCE8E0]">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6">
+          <SectionHeading
+            badge="Origins & Background"
+            title="Our History & Grassroots Emergence"
+            subtitle="Rooted in grassroots community engagement and civil advocacy for higher education and healthcare accessibility."
+          />
 
-          <div className="max-w-4xl mx-auto bg-white rounded-2xl p-6 sm:p-10 border border-brand-border shadow-card space-y-6">
-            <p className="text-sm sm:text-base text-brand-darkText leading-relaxed">
-              The genesis of the society stems from collective deliberations among community activists, educators, and social advocates who witnessed persistent disparities in literacy, healthcare infrastructure, and civic support across northern and eastern regions of India, notably in educational hubs and backward districts such as Seemanchal, Bihar.
-            </p>
+          <div className="max-w-5xl mx-auto bg-white rounded-[28px] border border-[#DCE8E0] shadow-[0_20px_54px_rgba(13,67,50,0.07)] overflow-hidden">
+            <div className="grid grid-cols-1 lg:grid-cols-12">
+              {/* Left Dark-Emerald Archival Panel */}
+              <div className="lg:col-span-5 emerald-band p-6 sm:p-8 text-white flex flex-col justify-between relative overflow-hidden">
+                <div className="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-[#34D399]/10 blur-3xl pointer-events-none" />
+                <div className="relative z-10 space-y-5">
+                  <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold uppercase tracking-wider text-[#E7C67A]">
+                    Archival Heritage
+                  </span>
 
-            <p className="text-sm sm:text-base text-brand-darkText leading-relaxed">
-              Over the past decade, members associated with the society's network engaged in significant civic campaigns—including the historical community advocacy surrounding the establishment of the Aligarh Muslim University (AMU) Kishanganj Centre—and contributed analytical perspectives on healthcare reform and rural economic relief during the COVID-19 pandemic.
-            </p>
+                  <div className="rounded-[18px] overflow-hidden border border-white/15 shadow-lg bg-[#022319]">
+                    <img
+                      src="/images/amu-kishanganj-delegation-outdoor.jpg"
+                      alt="AMWSI Grassroots Civic Delegation"
+                      className="w-full h-56 sm:h-64 object-cover object-center"
+                    />
+                  </div>
 
-            {/* Note regarding founding year and records */}
-            <div className="p-4 rounded-xl bg-brand-light/70 border border-brand-deep/20 text-xs text-brand-secondaryText flex items-start gap-2.5">
-              <ShieldCheck className="w-4 h-4 text-brand-deep shrink-0 mt-0.5" />
-              <span>
-                <strong>Archival Status Note:</strong> Formal statutory registration records and detailed institutional timelines are being compiled for the public transparency registry. In accordance with strict compliance guidelines, unverified founding dates or registration claims are withheld from the public interface.
-              </span>
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <div className="p-3 rounded-xl bg-white/[0.08] border border-white/15">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#34D399] block">
+                        Regional Focus
+                      </span>
+                      <span className="text-xs font-bold text-white block mt-0.5">
+                        Seemanchal & North India
+                      </span>
+                    </div>
+                    <div className="p-3 rounded-xl bg-white/[0.08] border border-white/15">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#E7C67A] block">
+                        Core Advocacy
+                      </span>
+                      <span className="text-xs font-bold text-white block mt-0.5">
+                        Education & Health
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <p className="relative z-10 text-xs text-[#D9E7E0] pt-5 mt-5 border-t border-white/10 leading-relaxed">
+                  Community-led deliberations translating regional disparities into sustained civic action.
+                </p>
+              </div>
+
+              {/* Right Narrative & Archival Status Column */}
+              <div className="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between space-y-5">
+                <div className="space-y-4">
+                  <div className="p-5 rounded-[20px] bg-[#FBFCF7] border border-[#DCE8E0] space-y-2">
+                    <div className="flex items-center gap-2.5">
+                      <span className="w-7 h-7 rounded-lg bg-[#EEF8F2] text-[#07694F] text-xs font-extrabold flex items-center justify-center">
+                        01
+                      </span>
+                      <h3 className="text-base font-extrabold font-heading text-[#10261D]">
+                        Grassroots Genesis
+                      </h3>
+                    </div>
+                    <p className="text-sm text-[#476356] leading-[1.72]">
+                      The genesis of the society stems from collective deliberations among community activists, educators, and social advocates who witnessed persistent disparities in literacy, healthcare infrastructure, and civic support across northern and eastern regions of India, notably in educational hubs and backward districts such as Seemanchal, Bihar.
+                    </p>
+                  </div>
+
+                  <div className="p-5 rounded-[20px] bg-[#FBFCF7] border border-[#DCE8E0] space-y-2">
+                    <div className="flex items-center gap-2.5">
+                      <span className="w-7 h-7 rounded-lg bg-[#FFFAF0] text-[#B08738] border border-[#E7C67A]/50 text-xs font-extrabold flex items-center justify-center">
+                        02
+                      </span>
+                      <h3 className="text-base font-extrabold font-heading text-[#10261D]">
+                        Decade of Civic Advocacy
+                      </h3>
+                    </div>
+                    <p className="text-sm text-[#476356] leading-[1.72]">
+                      Over the past decade, members associated with the society&apos;s network engaged in significant civic campaigns—including the historical community advocacy surrounding the establishment of the Aligarh Muslim University (AMU) Kishanganj Centre—and contributed analytical perspectives on healthcare reform and rural economic relief during the COVID-19 pandemic.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Archival Status Note */}
+                <div className="p-4 rounded-[18px] bg-[#F2FAF5] border-[1.5px] border-[#34D399]/70 border-l-[4.5px] border-l-[#059669] text-xs text-[#14372C] flex items-start gap-2.5">
+                  <ShieldCheck className="w-4 h-4 text-[#07694F] shrink-0 mt-0.5" />
+                  <span className="leading-relaxed">
+                    <strong className="text-[#07694F]">Archival Status Note:</strong> Formal statutory registration records and detailed institutional timelines are being compiled for the public transparency registry. In accordance with strict compliance guidelines, unverified founding dates or registration claims are withheld from the public interface.
+                  </span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* Section 4: Mission & Vision */}
-      <section id="mission" className="py-16 sm:py-20 bg-brand-forest text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <SectionHeading
-            badge="Institutional Direction"
-            title="Mission & Vision"
-            subtitle="The strategic principles guiding AMWSI's welfare agenda"
-            light={true}
-          />
+      <section id="mission" className="py-16 sm:py-24 bg-[#FBFCF7] border-b border-[#DCE8E0]">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6">
+          <div className="bg-white rounded-[28px] border border-[#DCE8E0] shadow-[0_18px_48px_-12px_rgba(13,67,50,0.06)] px-6 py-12 sm:px-12 sm:py-16">
+            <SectionHeading
+              badge="Institutional Direction"
+              title="Mission & Vision"
+              subtitle="The strategic principles guiding AMWSI's welfare agenda"
+            />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            <div className="bg-white/10 backdrop-blur-sm p-8 rounded-2xl border border-white/20">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="p-2.5 rounded-xl bg-brand-gold text-brand-dark">
-                  <Target className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-bold font-heading text-white">Our Mission</h3>
-              </div>
-              <p className="text-base text-brand-light leading-relaxed italic border-l-2 border-brand-gold pl-4 py-1">
-                "{organisation.mission.statement}"
-              </p>
-            </div>
+            {/* Alternating Left-Then-Right Vertical Timeline */}
+            <div className="relative max-w-5xl mx-auto">
+              {/* Vertical Dashed Center Spine (Desktop) */}
+              <div
+                aria-hidden="true"
+                className="hidden md:block absolute top-10 bottom-10 left-1/2 -translate-x-1/2 border-l-2 border-dashed border-[#CBE0D3]"
+              />
 
-            <div className="bg-white/10 backdrop-blur-sm p-8 rounded-2xl border border-white/20">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="p-2.5 rounded-xl bg-brand-gold text-brand-dark">
-                  <Compass className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-bold font-heading text-white">Our Vision</h3>
+              <div className="space-y-8 md:space-y-12 relative">
+                {[
+                  {
+                    step: '01',
+                    side: 'left',
+                    icon: Target,
+                    title: 'Our Mission',
+                    statement: organisation.mission.statement,
+                    caption: 'Proposed institutional draft statement defining our daily operational commitment.',
+                    iconBoxClass: 'bg-[#EEF8F2] text-[#07694F] border-[#CBE5D6] shadow-[0_10px_26px_rgba(7,105,79,0.12)]',
+                    stepClass: 'text-[#07694F]'
+                  },
+                  {
+                    step: '02',
+                    side: 'right',
+                    icon: Compass,
+                    title: 'Our Vision',
+                    statement: organisation.vision.statement,
+                    caption: 'Proposed strategic vision mapping our long-term societal aspirations.',
+                    iconBoxClass: 'bg-[#FFFAF0] text-[#B08738] border-[#E7C67A]/70 shadow-[0_10px_26px_rgba(176,135,56,0.12)]',
+                    stepClass: 'text-[#B08738]'
+                  }
+                ].map((item) => {
+                  const Icon = item.icon;
+                  const isLeft = item.side === 'left';
+
+                  return (
+                    <div
+                      key={item.step}
+                      className={`relative flex flex-col md:flex-row items-center ${
+                        isLeft ? 'md:justify-start' : 'md:justify-end'
+                      }`}
+                    >
+                      {/* Center Timeline Icon Node (Desktop) */}
+                      <div
+                        className={`hidden md:flex absolute left-1/2 -translate-x-1/2 w-14 h-14 rounded-[16px] border-[1.5px] items-center justify-center z-10 ${item.iconBoxClass}`}
+                      >
+                        <Icon className="w-6 h-6" />
+                      </div>
+
+                      {/* Content Card */}
+                      <div
+                        className={`w-full md:w-[calc(50%-48px)] p-6 sm:p-7 rounded-[22px] bg-[#FBFCF7] border border-[#DCE8E0] hover:border-[#07694F]/35 transition-all shadow-[0_8px_28px_rgba(16,50,36,0.04)] ${
+                          isLeft ? 'md:mr-auto' : 'md:ml-auto'
+                        }`}
+                      >
+                        <div className="flex items-center gap-3 mb-3">
+                          <div
+                            className={`md:hidden w-11 h-11 rounded-[14px] border-[1.5px] flex items-center justify-center shrink-0 ${item.iconBoxClass}`}
+                          >
+                            <Icon className="w-5 h-5" />
+                          </div>
+                          <span className={`text-xs font-extrabold tracking-[0.18em] uppercase ${item.stepClass}`}>
+                            Step {item.step}
+                          </span>
+                        </div>
+
+                        <h3 className="text-xl sm:text-2xl font-extrabold font-heading text-[#10261D] tracking-[-0.02em] mb-2.5">
+                          {item.title}
+                        </h3>
+
+                        <p className="text-sm sm:text-[15.5px] text-[#14372C] leading-[1.7] font-medium mb-3">
+                          &ldquo;{item.statement}&rdquo;
+                        </p>
+
+                        <p className="text-xs text-[#557366] leading-relaxed">
+                          {item.caption}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
-              <p className="text-base text-brand-light leading-relaxed italic border-l-2 border-brand-gold pl-4 py-1">
-                "{organisation.vision.statement}"
-              </p>
             </div>
           </div>
         </div>
@@ -386,7 +498,7 @@ const About = () => {
       </section>
 
       {/* Section 9: Call to Action */}
-      <section className="py-16 bg-brand-deep text-white text-center">
+      <section className="py-16 emerald-band text-white text-center">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-6">
           <h2 className="text-2xl sm:text-3xl font-extrabold font-heading text-white">
             Join Our Welfare Mission Today
@@ -404,9 +516,8 @@ const About = () => {
             </Button>
             <Button
               to="/contact"
-              variant="outline"
+              variant="glass"
               size="lg"
-              className="text-white border-white hover:bg-white hover:text-brand-deep"
             >
               Contact Us
             </Button>

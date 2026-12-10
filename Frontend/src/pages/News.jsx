@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { useLanguage } from '../context/LanguageContext';
 import Breadcrumb from '../components/common/Breadcrumb';
+import PageHero from '../components/common/PageHero';
 import SectionHeading from '../components/common/SectionHeading';
 import Button from '../components/common/Button';
 import { articles } from '../data/articles';
@@ -24,6 +26,7 @@ const categories = [
 ];
 
 const News = () => {
+  const { t } = useLanguage();
   const [activeCategory, setActiveCategory] = useState("All");
   const [activeLang, setActiveLang] = useState("all");
 
@@ -41,26 +44,15 @@ const News = () => {
   });
 
   return (
-    <div className="bg-brand-subtle/30 min-h-screen">
-      <Breadcrumb items={[{ label: "News & Media", path: "/news" }]} />
+    <div className="bg-[#FBFCF7] min-h-screen">
+      <Breadcrumb items={[{ label: t('nav.news'), path: "/news" }]} />
 
-      {/* Hero Banner */}
-      <section className="bg-brand-deep text-white py-16 sm:py-20 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-brand-dark/95 via-brand-deep to-brand-forest/90" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
-          <div className="max-w-3xl space-y-4">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-white/10 text-brand-gold border border-brand-gold/30">
-              Media Archive & Publications
-            </span>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold font-heading text-white tracking-tight leading-tight">
-              News, Articles & Media Records
-            </h1>
-            <p className="text-base sm:text-lg text-brand-light/90 leading-relaxed">
-              Archival opinion articles, public health reports, press coverage, and educational discourse published across English, Hindi, and Urdu media outlets.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        badge={t('pages.news.badge')}
+        title={t('pages.news.title')}
+        subtitle={t('pages.news.subtitle')}
+        backgroundImage="/images/press-clipping-amu-sonia-gandhi.jpg"
+      />
 
       {/* Archival & Permissions Notice */}
       <section className="bg-white border-b border-brand-border py-4">
@@ -90,10 +82,10 @@ const News = () => {
                 <button
                   key={cat}
                   onClick={() => setActiveCategory(cat)}
-                  className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
+                  className={`px-4 py-2 rounded-full text-xs font-semibold transition-all ${
                     activeCategory === cat
-                      ? 'bg-brand-deep text-white shadow-sm'
-                      : 'bg-white text-brand-secondaryText hover:bg-brand-cream border border-brand-border'
+                      ? 'bg-[#08684F] text-white shadow-[0_4px_14px_rgba(8,104,79,0.2)]'
+                      : 'bg-white text-[#174E38] hover:bg-[#EEF8F2] border border-[#CFE0D5]'
                   }`}
                 >
                   {cat}

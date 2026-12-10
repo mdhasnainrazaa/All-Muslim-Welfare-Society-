@@ -2,6 +2,36 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --canvas: #fbfcf7;
+  --surface: #ffffff;
+  --surface-secondary: #f4faf6;
+  --surface-mint: #eef8f2;
+  --surface-mint-deep: #e7f6ef;
+  --primary: #07694f;
+  --primary-hover: #054b39;
+  --primary-bright: #087b5d;
+  --primary-dark: #064e3b;
+  --footer-bg: #0b2119;
+  --accent-gold: #b08738;
+  --accent-gold-soft: #c6a45c;
+  --accent-mint: #34d399;
+  --text-primary: #10261d;
+  --text-ink: #14372c;
+  --text-secondary: #476356;
+  --text-muted: #557366;
+  --border-subtle: #dce8e0;
+  --border-line: rgba(15, 89, 65, 0.13);
+  --shadow-card: 0 12px 36px rgba(16, 50, 36, 0.055);
+  --shadow-elevated: 0 24px 70px rgba(24, 65, 48, 0.095);
+  --team-forest: #103d30;
+  --team-emerald: #08765b;
+  --team-ivory: #f8f8f2;
+  --team-beige: #e8e3d4;
+  --team-gold: #c5a15b;
+  --team-charcoal: #26352e;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -9,13 +39,26 @@
   }
 
   body {
-    @apply bg-[#FCFAF5] text-brand-darkText antialiased;
+    background-color: var(--canvas);
+    color: var(--text-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Outfit", "Inter", system-ui, sans-serif;
+    letter-spacing: -0.025em;
   }
 
   /* Noto Nastaliq Urdu adjustments for line heights */
   [dir="rtl"] {
     line-height: 1.9;
+  }
+
+  [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] h4 {
+    font-family: "Noto Nastaliq Urdu", "Noto Sans Arabic", serif;
+    letter-spacing: 0;
   }
 }
 
@@ -26,30 +69,67 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #FAF8F0;
+  background: var(--canvas);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #C6A45C;
-  border-radius: 4px;
+  background: #b7cfc1;
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #145A32;
+  background: var(--primary);
 }
 
-/* Subtle image card transitions */
+/* Premium Surface & Card Transitions */
 .editorial-card {
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.28s ease;
 }
 
 .editorial-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 16px 32px -6px rgba(16, 61, 41, 0.12);
+  box-shadow: 0 20px 48px rgba(16, 50, 36, 0.09);
+  border-color: #bad3c4;
+}
+
+/* Dark Emerald Gradient Band (Anjuman-inspired) */
+.emerald-band {
+  background: linear-gradient(135deg, #064e3b 0%, #033628 52%, #022319 100%);
+}
+
+.emerald-footer {
+  background: #0b2119;
+}
+
+/* Soft Mint Gradient Band */
+.mint-band {
+  background: linear-gradient(180deg, #f7fbf8 0%, #edf7f0 50%, #e6f4eb 100%);
 }
 
 /* Elegant gold gradient accent line */
 .gold-line {
   height: 2px;
-  background: linear-gradient(90deg, #C6A45C 0%, #145A32 50%, #C6A45C 100%);
+  background: linear-gradient(90deg, #b08738 0%, #07694f 50%, #b08738 100%);
+}
+
+/* Accessible focus ring */
+@layer utilities {
+  .focus-ring {
+    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-[#07694F] focus-visible:ring-offset-2;
+  }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

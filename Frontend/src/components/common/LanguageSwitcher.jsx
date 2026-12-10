@@ -3,12 +3,12 @@ import { useLanguage } from '../../context/LanguageContext';
 import { Globe, ChevronDown, Check } from 'lucide-react';
 
 const languages = [
-  { code: 'en', label: 'English', native: 'English', flag: '🇬🇧' },
-  { code: 'hi', label: 'Hindi', native: 'हिंदी', flag: '🇮🇳' },
-  { code: 'ur', label: 'Urdu', native: 'اردو', flag: '🇵🇰' }
+  { code: 'en', label: 'English', native: 'English', short: 'EN' },
+  { code: 'hi', label: 'Hindi', native: 'हिंदी', short: 'HI' },
+  { code: 'ur', label: 'Urdu', native: 'اردو', short: 'UR' }
 ];
 
-const LanguageSwitcher = ({ className = '' }) => {
+const LanguageSwitcher = ({ className = '', dropUp = false }) => {
   const { language, setLanguage } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
@@ -29,18 +29,22 @@ const LanguageSwitcher = ({ className = '' }) => {
     <div className={`relative ${className}`} ref={dropdownRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-brand-border bg-white text-xs sm:text-[13px] font-semibold text-[#145A32] hover:bg-brand-cream/80 transition-all shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-gold whitespace-nowrap"
+        className="inline-flex items-center gap-1.5 min-h-[34px] px-2.5 rounded-[9px] border border-[#087B5D]/25 bg-white/95 text-xs font-bold text-[#1A3328] hover:bg-[#EEF8F2] hover:border-[#087B5D]/40 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#07694F] whitespace-nowrap"
         aria-label="Select Language"
         aria-expanded={isOpen}
       >
-        <Globe className="w-3.5 h-3.5 text-[#145A32] shrink-0" />
+        <Globe className="w-3.5 h-3.5 text-[#087B5D] shrink-0" />
         <span>{currentLang.native}</span>
-        <ChevronDown className={`w-3.5 h-3.5 text-[#145A32] transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
+        <ChevronDown className={`w-3.5 h-3.5 text-[#476356] transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 rtl:left-0 rtl:right-auto mt-2 w-36 rounded-xl bg-white shadow-card border border-brand-border py-1.5 z-50 animate-in fade-in zoom-in-95 duration-100">
-          <div className="px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand-secondaryText border-b border-brand-border mb-1">
+        <div
+          className={`absolute right-0 rtl:left-0 rtl:right-auto w-44 rounded-xl bg-white shadow-[0_16px_40px_rgba(16,50,36,0.14)] border border-[#DCE8E0] py-1.5 z-50 ${
+            dropUp ? 'bottom-full mb-2' : 'mt-2'
+          }`}
+        >
+          <div className="px-3 py-1.5 text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#557366] border-b border-[#EEF3EF] mb-1">
             Language / زبان
           </div>
           {languages.map((lang) => {
@@ -53,16 +57,16 @@ const LanguageSwitcher = ({ className = '' }) => {
                   setIsOpen(false);
                 }}
                 className={`w-full flex items-center justify-between px-3 py-2 text-xs transition-colors ${
-                  isSelected 
-                    ? 'bg-brand-light text-brand-deep font-bold' 
-                    : 'text-brand-dark hover:bg-brand-cream/70'
+                  isSelected
+                    ? 'bg-[#EEF8F2] text-[#07694F] font-bold'
+                    : 'text-[#14372C] hover:bg-[#F4FAF6]'
                 }`}
               >
                 <div className="flex items-center gap-2">
-                  <span className="text-sm">{lang.native}</span>
-                  <span className="text-[10px] text-brand-secondaryText font-normal">({lang.label})</span>
+                  <span className="text-[13px]">{lang.native}</span>
+                  <span className="text-[10.5px] text-[#557366] font-normal">({lang.label})</span>
                 </div>
-                {isSelected && <Check className="w-3.5 h-3.5 text-brand-deep shrink-0" />}
+                {isSelected && <Check className="w-3.5 h-3.5 text-[#07694F] shrink-0" />}
               </button>
             );
           })}

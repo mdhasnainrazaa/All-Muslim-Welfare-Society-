@@ -1,5 +1,7 @@
 import React, { useEffect } from 'react';
+import { useLanguage } from '../context/LanguageContext';
 import Breadcrumb from '../components/common/Breadcrumb';
+import PageHero from '../components/common/PageHero';
 import SectionHeading from '../components/common/SectionHeading';
 import Button from '../components/common/Button';
 import { 
@@ -98,31 +100,22 @@ const complianceDocuments = [
 ];
 
 const Transparency = () => {
+  const { t } = useLanguage();
+
   useEffect(() => {
     document.title = "Trust & Governance (Transparency) | AMWSI";
   }, []);
 
   return (
-    <div className="bg-brand-subtle/30 min-h-screen">
-      <Breadcrumb items={[{ label: "Trust & Transparency", path: "/transparency" }]} />
+    <div className="bg-[#FBFCF7] min-h-screen">
+      <Breadcrumb items={[{ label: t('nav.transparency'), path: "/transparency" }]} />
 
       {/* Hero Banner */}
-      <section className="bg-brand-deep text-white py-16 sm:py-20 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-brand-dark/95 via-brand-deep to-brand-forest/90" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
-          <div className="max-w-3xl space-y-4">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-white/10 text-brand-gold border border-brand-gold/30">
-              Institutional Accountability
-            </span>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold font-heading text-white tracking-tight leading-tight">
-              Trust, Governance & Transparency
-            </h1>
-            <p className="text-base sm:text-lg text-brand-light/90 leading-relaxed">
-              We believe public trust is earned through uncompromising transparency. Here we openly share the statutory status of our institutional records and certifications.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        badge={t('pages.transparency.badge')}
+        title={t('pages.transparency.title')}
+        subtitle={t('pages.transparency.subtitle')}
+      />
 
       {/* Mandatory Transparency Protocol Notice */}
       <section className="bg-white border-b border-brand-border py-6">

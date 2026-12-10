@@ -1,145 +1,121 @@
 import React from 'react';
 import { useLanguage } from '../../context/LanguageContext';
 import Button from '../common/Button';
-import { ArrowRight, HeartHandshake, ShieldCheck, Sparkles, BookOpen, HeartPulse, Users } from 'lucide-react';
+import {
+  ArrowRight,
+  HeartHandshake,
+  Sparkles,
+  BookOpen,
+  HeartPulse,
+  Users
+} from 'lucide-react';
 
 const Hero = () => {
   const { t } = useLanguage();
 
   return (
-    <section className="relative overflow-hidden bg-brand-cream/40 pt-10 pb-16 lg:py-20 border-b border-brand-border">
-      {/* Background Graphic Elements */}
-      <div className="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-brand-light/60 blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-brand-gold/10 blur-3xl pointer-events-none" />
+    <section className="relative overflow-hidden bg-[#FBFCF7] pt-12 pb-16 sm:pt-16 sm:pb-24 lg:py-24 border-b border-[#DCE8E0] min-h-[540px] flex items-center">
+      {/* Full-Bleed Madina Background Image */}
+      <img
+        src="/images/madina-hero.jpg"
+        alt="Al-Masjid an-Nabawi, Madina"
+        className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
+      />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          
-          {/* Left Text Column */}
-          <div className="lg:col-span-7 space-y-6 sm:space-y-8">
-            
-            {/* Institutional Pill */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-light border border-brand-deep/20 text-brand-deep text-xs font-semibold">
-              <span className="w-2 h-2 rounded-full bg-brand-gold"></span>
-              <span>All Muslim Welfare Society India</span>
-              <span className="text-brand-border">|</span>
-              <span className="text-brand-forest">Non-Profit Organisation</span>
+      {/* Directional Ivory-Mint Scrim for Text Legibility & Seamless Fade */}
+      <div
+        className="absolute inset-0 pointer-events-none lg:hidden"
+        style={{
+          background:
+            'linear-gradient(180deg, rgba(251, 252, 247, 0.94) 0%, rgba(251, 252, 247, 0.88) 60%, rgba(251, 252, 247, 0.72) 100%)'
+        }}
+      />
+      <div
+        className="absolute inset-0 pointer-events-none hidden lg:block"
+        style={{
+          background:
+            'linear-gradient(90deg, rgba(251, 252, 247, 0.96) 0%, rgba(251, 252, 247, 0.9) 40%, rgba(251, 252, 247, 0.42) 68%, rgba(251, 252, 247, 0.08) 100%)'
+        }}
+      />
+
+      {/* Subtle Bottom Transition Gradient */}
+      <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#FBFCF7] to-transparent pointer-events-none" />
+
+      <div className="max-w-[1360px] w-full mx-auto px-4 sm:px-6 relative z-10">
+        <div className="max-w-2xl space-y-6 sm:space-y-7">
+          {/* Uppercase Kicker Pill Badge */}
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-sm border border-[#DCE8E0] shadow-[0_2px_10px_rgba(16,50,36,0.05)] text-[11.5px] font-extrabold uppercase tracking-[0.08em] text-[#07694F]">
+            <Sparkles className="w-3.5 h-3.5 text-[#D49B29] shrink-0" />
+            <span>{t('hero.badge')}</span>
+            <span className="text-[#CBE0D3]">•</span>
+            <span className="text-[#557366] font-bold">{t('hero.nonProfit')}</span>
+          </div>
+
+          {/* Display Headline */}
+          <h1 className="text-[32px] sm:text-[42px] lg:text-[50px] font-extrabold font-heading text-[#10261D] tracking-[-0.035em] leading-[1.14]">
+            {t('hero.headline')}
+          </h1>
+
+          {/* Supporting Subtext */}
+          <p className="text-base sm:text-[17px] text-[#354F44] leading-[1.7] max-w-xl font-medium">
+            {t('hero.subtext')}
+          </p>
+
+          {/* Primary + Secondary CTAs */}
+          <div className="flex flex-wrap items-center gap-3.5 pt-1">
+            <Button
+              to="/programmes"
+              variant="primary"
+              size="lg"
+              icon={ArrowRight}
+              iconPosition="right"
+            >
+              {t('hero.exploreWork')}
+            </Button>
+
+            <Button
+              to="/get-involved"
+              variant="secondary"
+              size="lg"
+              icon={HeartHandshake}
+              iconPosition="left"
+            >
+              {t('hero.becomeVolunteer')}
+            </Button>
+          </div>
+
+          {/* Clean 3-Pillar Summary Strip */}
+          <div className="pt-6 border-t border-[#DCE8E0]/90 grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="flex items-center gap-3 p-3 rounded-xl bg-white/90 backdrop-blur-sm border border-[#DCE8E0] shadow-[0_2px_8px_rgba(16,50,36,0.04)]">
+              <div className="w-9 h-9 rounded-[10px] bg-[#EEF8F2] text-[#07694F] flex items-center justify-center shrink-0">
+                <BookOpen className="w-4 h-4" />
+              </div>
+              <div>
+                <span className="text-xs font-bold text-[#10261D] block">{t('hero.pillarEduTitle')}</span>
+                <span className="text-[11px] text-[#557366]">{t('hero.pillarEduDesc')}</span>
+              </div>
             </div>
 
-            {/* Headline */}
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-extrabold font-heading text-brand-dark tracking-tight leading-[1.18]">
-              {t('hero.headline')}
-            </h1>
-
-            {/* Subtext */}
-            <p className="text-base sm:text-lg text-brand-secondaryText leading-relaxed max-w-2xl">
-              {t('hero.subtext')}
-            </p>
-
-            {/* CTA Buttons */}
-            <div className="flex flex-wrap items-center gap-4 pt-2">
-              <Button
-                to="/programmes"
-                variant="primary"
-                size="lg"
-                icon={ArrowRight}
-                iconPosition="right"
-                className="font-semibold shadow-md hover:shadow-lg"
-              >
-                {t('hero.exploreWork')}
-              </Button>
-
-              <Button
-                to="/get-involved"
-                variant="outline"
-                size="lg"
-                icon={HeartHandshake}
-                iconPosition="left"
-                className="font-semibold"
-              >
-                {t('hero.becomeVolunteer')}
-              </Button>
+            <div className="flex items-center gap-3 p-3 rounded-xl bg-white/90 backdrop-blur-sm border border-[#DCE8E0] shadow-[0_2px_8px_rgba(16,50,36,0.04)]">
+              <div className="w-9 h-9 rounded-[10px] bg-[#EEF8F2] text-[#087B5D] flex items-center justify-center shrink-0">
+                <HeartPulse className="w-4 h-4" />
+              </div>
+              <div>
+                <span className="text-xs font-bold text-[#10261D] block">{t('hero.pillarHealthTitle')}</span>
+                <span className="text-[11px] text-[#557366]">{t('hero.pillarHealthDesc')}</span>
+              </div>
             </div>
 
-            {/* Pillar Badges */}
-            <div className="pt-6 border-t border-brand-border/80 grid grid-cols-3 gap-3 text-xs">
-              <div className="flex items-center gap-2 p-2 rounded-lg bg-white/70 border border-brand-border/60">
-                <div className="p-1.5 rounded-md bg-brand-light text-brand-deep">
-                  <BookOpen className="w-4 h-4" />
-                </div>
-                <div>
-                  <span className="font-bold text-brand-dark block">Education</span>
-                  <span className="text-[11px] text-brand-secondaryText">Learning access</span>
-                </div>
+            <div className="flex items-center gap-3 p-3 rounded-xl bg-white/90 backdrop-blur-sm border border-[#DCE8E0] shadow-[0_2px_8px_rgba(16,50,36,0.04)]">
+              <div className="w-9 h-9 rounded-[10px] bg-[#FFFAF0] text-[#B08738] border border-[#E7C67A]/30 flex items-center justify-center shrink-0">
+                <Users className="w-4 h-4" />
               </div>
-
-              <div className="flex items-center gap-2 p-2 rounded-lg bg-white/70 border border-brand-border/60">
-                <div className="p-1.5 rounded-md bg-brand-light text-brand-forest">
-                  <HeartPulse className="w-4 h-4" />
-                </div>
-                <div>
-                  <span className="font-bold text-brand-dark block">Healthcare</span>
-                  <span className="text-[11px] text-brand-secondaryText">Public health</span>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2 p-2 rounded-lg bg-white/70 border border-brand-border/60">
-                <div className="p-1.5 rounded-md bg-brand-light text-brand-goldHover">
-                  <Users className="w-4 h-4" />
-                </div>
-                <div>
-                  <span className="font-bold text-brand-dark block">Community</span>
-                  <span className="text-[11px] text-brand-secondaryText">Welfare relief</span>
-                </div>
+              <div>
+                <span className="text-xs font-bold text-[#10261D] block">{t('hero.pillarCommunityTitle')}</span>
+                <span className="text-[11px] text-[#557366]">{t('hero.pillarCommunityDesc')}</span>
               </div>
             </div>
           </div>
-
-          {/* Right Editorial Hero Image Column */}
-          <div className="lg:col-span-5">
-            <div className="relative mx-auto max-w-md lg:max-w-none">
-              
-              {/* Outer decorative card border */}
-              <div className="relative rounded-2xl overflow-hidden shadow-elevated border-4 border-white bg-white">
-                <img
-                  src="/images/cgc-educational-award.jpg"
-                  alt="Educational and Social Welfare Leadership Felicitation"
-                  className="w-full h-80 sm:h-96 lg:h-[430px] object-cover object-top transform hover:scale-102 transition-transform duration-700"
-                />
-
-                {/* Soft gradient bottom overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/80 via-brand-dark/20 to-transparent" />
-
-                {/* Floating highlight badge on image */}
-                <div className="absolute bottom-5 left-5 right-5 p-4 rounded-xl bg-white/95 backdrop-blur-sm border border-brand-border/80 shadow-md">
-                  <div className="flex items-center gap-3">
-                    <div className="p-2 rounded-lg bg-brand-light text-brand-deep">
-                      <ShieldCheck className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <span className="text-xs font-bold text-brand-dark block">
-                        Grassroots Leadership & Advocacy
-                      </span>
-                      <span className="text-[11px] text-brand-secondaryText block leading-tight">
-                        Advancing educational excellence, community health, and social equity.
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Gold decorative stamp */}
-              <div className="absolute -top-4 -right-4 bg-brand-gold text-brand-dark px-3 py-1.5 rounded-lg shadow-md text-xs font-bold tracking-wider uppercase border border-white">
-                AMWSI
-              </div>
-
-              {/* Contextual caption note */}
-              <span className="block text-[10px] text-center text-brand-secondaryText/70 mt-2">
-                * Archival photograph from institutional educational felicitation.
-              </span>
-            </div>
-          </div>
-
         </div>
       </div>
     </section>

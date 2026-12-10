@@ -2,74 +2,171 @@
   "nav": {
     "home": "Home",
     "about": "About Us",
+    "aboutOverview": "Overview & Mission",
+    "aboutTeam": "Our Team & Leadership",
+    "aboutTransparency": "Trust & Transparency",
     "team": "Our Team",
     "programmes": "Programmes",
+    "allProgrammes": "All Programmes",
+    "eduInitiative": "Education Initiative",
+    "healthInitiative": "Healthcare Awareness",
+    "welfareInitiative": "Community Welfare",
     "campaigns": "Campaigns",
     "news": "News & Events",
     "gallery": "Gallery",
     "getInvolved": "Get Involved",
     "transparency": "Transparency",
+    "transparencyRegistry": "Transparency Registry",
     "contact": "Contact",
-    "donateNow": "Donate Now"
+    "donateNow": "Donate Now",
+    "language": "Language",
+    "brandName": "ALL MUSLIM WELFARE SOCIETY INDIA",
+    "brandShort": "AMWSI",
+    "brandTagline": "EDUCATION • HEALTHCARE • COMMUNITY",
+    "topInitiative": "National Social Welfare Initiative",
+    "topPillars": "Education • Healthcare Awareness • Community Welfare"
   },
   "hero": {
+    "badge": "All Muslim Welfare Society India",
+    "nonProfit": "Non-Profit",
     "headline": "Building a Better Future Through Education, Healthcare & Humanity.",
     "subtext": "All Muslim Welfare Society India is committed to promoting social welfare through education, healthcare awareness and community-focused initiatives.",
     "exploreWork": "Explore Our Work",
-    "becomeVolunteer": "Become a Volunteer"
+    "becomeVolunteer": "Become a Volunteer",
+    "pillarEduTitle": "Education",
+    "pillarEduDesc": "Learning access",
+    "pillarHealthTitle": "Healthcare",
+    "pillarHealthDesc": "Public health",
+    "pillarCommunityTitle": "Community",
+    "pillarCommunityDesc": "Welfare relief"
   },
   "intro": {
+    "badge": "Organisation Profile",
     "heading": "Working Together for a Better Tomorrow",
     "text": "All Muslim Welfare Society India is a social welfare organisation focused on supporting communities through education, healthcare awareness and initiatives aimed at improving the lives of underprivileged people.",
+    "text2": "Our initiatives prioritize long-term empowerment by combining educational advocacy, preventive health communication, and humanitarian community relief. We believe that lasting societal transformation starts by nurturing children's education and strengthening community solidarity.",
+    "point1": "Encouraging educational access, student mentorship, and scholarship awareness for underserved youth.",
+    "point2": "Disseminating preventive public health information and organizing medical awareness circles.",
+    "point3": "Coordinating community solidarity and dignified humanitarian support for families in distress.",
+    "cardTitle": "Dedicated to Humanity",
+    "cardDesc": "Inclusive community development without discrimination.",
     "readMore": "Read More About Us"
   },
   "focusAreas": {
+    "badge": "Core Pillars",
     "title": "Our Focus Areas",
     "subtitle": "Dedicated to long-term community empowerment through three foundational pillars",
-    "exploreMore": "Explore Initiative"
+    "exploreMore": "Explore Initiative",
+    "note": "* Proposed programme categories subject to ongoing refinement and community advisory feedback.",
+    "items": {
+      "education": {
+        "title": "Education",
+        "desc": "Promoting educational equity, school retention, and academic guidance for children and youth from underserved communities."
+      },
+      "healthcare": {
+        "title": "Healthcare Awareness",
+        "desc": "Spreading preventive healthcare knowledge, hygiene education, and facilitating access to essential medical information."
+      },
+      "community-welfare": {
+        "title": "Community Welfare",
+        "desc": "Supporting vulnerable families, orphans, widows, and elderly citizens through structured social welfare initiatives."
+      }
+    }
   },
   "missionVision": {
     "missionTitle": "Our Mission",
     "visionTitle": "Our Vision",
-    "tag": "Guiding Institutional Principles"
+    "tag": "Guiding Institutional Principles",
+    "heading": "Guiding Our Purpose & Aspirations",
+    "subtitle": "Our daily community commitment linked directly to our long-term vision for an equitable, educated, and healthy society.",
+    "missionStatement": "To contribute towards a more educated, healthy, and empowered society through community-focused welfare initiatives and inclusive grassroots development.",
+    "visionStatement": "To build an inclusive society where every individual has equal opportunities for education, healthcare, and a dignified life.",
+    "missionCaption": "Proposed institutional draft statement defining our daily operational commitment.",
+    "visionCaption": "Proposed strategic vision mapping our long-term societal aspirations.",
+    "exploreMission": "Explore Mission",
+    "readVision": "Read Strategic Vision"
   },
   "campaigns": {
     "featuredTitle": "Featured Campaign",
     "amuTitle": "AMU Kishanganj Centre Campaign",
+    "amuSubtitle": "Historical Community Advocacy for Higher Education in Seemanchal, Bihar",
+    "amuSummary": "A landmark civic and community mobilisation supporting the establishment and operationalisation of an off-campus Aligarh Muslim University centre in Kishanganj to expand higher education in the Seemanchal region.",
+    "allCampaigns": "All Campaigns",
     "exploreCampaign": "Explore Campaign",
-    "timelineTitle": "Historical Milestones",
-    "disclaimer": "Historical public milestones concerning higher educational access in Seemanchal, Bihar."
+    "timelineTitle": "Historical Movement Timeline",
+    "selectMilestone": "Select a milestone",
+    "landSanctioned": "Land Sanctioned",
+    "landValue": "224 Acres",
+    "landSub": "Bihar Cabinet Approval",
+    "academicLaunch": "Academic Launch",
+    "academicValue": "2014 Onwards",
+    "academicSub": "Higher Education Access",
+    "footerCaption": "Documenting civic engagement for educational advancement in underserved regions.",
+    "verifiedArchive": "Verified civic education archive",
+    "disclaimer": "The milestones listed above commemorate the collective public initiative and official establishment of the AMU Kishanganj Centre by public authorities and university administrations, in which community members and civil society participated. They are presented for public educational awareness, not as proprietary AMWSI achievements.",
+    "disclaimerLabel": "Historical Context Notice:",
+    "m1Title": "Land Allotment Process & Public Mobilisation",
+    "m1Desc": "Community stakeholders advocated for expanded higher educational opportunities in Seemanchal.",
+    "m2Title": "Bihar Government Approved 224 Acres",
+    "m2Desc": "Formal state sanction and land allocation in Kishanganj for the off-campus centre.",
+    "m3Title": "Centre Officially Commenced Academic Sessions",
+    "m3Desc": "Academic programs commenced, opening accessible university pathways for regional students."
   },
   "featuredArticle": {
-    "badge": "Historical Featured Article",
+    "badge": "Archival Publication",
     "readArticle": "Read Full Article",
-    "publishedOn": "Published",
-    "author": "Author"
+    "publishedOn": "Published in",
+    "p1": "Healthcare Infrastructure & PHCs",
+    "p2": "Agriculture & Rural Economy",
+    "p3": "Education & Learning Recovery",
+    "priority1": "Priority 1",
+    "priority2": "Priority 2",
+    "priority3": "Priority 3",
+    "archivalLabel": "Archival Context:",
+    "archivalText": "This 2021 historical opinion article reflects contemporary pandemic analysis. Author affiliation with AMWSI is pending formal confirmation, and contents are presented for archival reading."
   },
   "whyWorkMatters": {
+    "badge": "Societal Impact",
     "title": "Why Our Work Matters",
-    "subtitle": "Empowering communities by addressing systemic challenges with compassion, dignity, and education"
+    "subtitle": "Empowering communities by addressing systemic challenges with compassion, dignity, and education",
+    "r1Title": "Educational Opportunities",
+    "r1Desc": "Quality education breaks multi-generational cycles of poverty. Fostering learning access, school retention, and scholarship literacy empowers underprivileged youth to build dignified futures.",
+    "r2Title": "Healthcare Awareness & Literacy",
+    "r2Desc": "Preventable illnesses and delayed medical interventions strain marginalized families. Health awareness circles empower communities with life-saving hygiene practices and preventive knowledge.",
+    "r3Title": "Grassroots Community Participation",
+    "r3Desc": "Sustainable social change requires active community leadership. Encouraging citizens to participate in civic problem-solving creates resilient and self-sustaining neighborhoods.",
+    "r4Title": "Social Welfare & Inclusive Development",
+    "r4Desc": "True societal progress is measured by the protection extended to the most vulnerable—ensuring widows, orphans, senior citizens, and marginalized individuals are treated with equity and dignity.",
+    "imgCaption": "Promoting equality, human rights, and social welfare across diverse communities.",
+    "commitTitle": "Ethical Organisational Commitment",
+    "commitDesc": "AMWSI prioritizes verifiable institutional integrity over decorative numbers. We refrain from claiming unverified impact metrics or fabricated statistics, focusing strictly on transparent community engagement."
   },
   "getInvolved": {
+    "badge": "Participation",
     "title": "Get Involved",
     "subtitle": "Join our network of dedicated citizens striving to make a meaningful difference",
     "volunteerTitle": "Become a Volunteer",
+    "volunteerBadge": "Grassroots Force",
     "volunteerDesc": "Contribute your time, skills, and passion to grassroots community initiatives and public health drives.",
     "volunteerBtn": "Register as Volunteer",
     "memberTitle": "Become a Member",
+    "memberBadge": "Institutional Growth",
     "memberDesc": "Join our official membership body to participate in organisational discussions and social initiatives.",
     "memberBtn": "Apply for Membership",
     "donateTitle": "Support Our Mission",
+    "donateBadge": "Voluntary Giving",
     "donateDesc": "Contribute towards education, healthcare, and community welfare projects across India.",
     "donateBtn": "Make a Contribution"
   },
   "newsSection": {
+    "badge": "Media & Publications",
     "title": "Latest News & Historical Updates",
     "subtitle": "Press coverage, historical opinion pieces, and community welfare reports",
     "readMore": "Read Article",
     "allNews": "View All News & Media"
   },
   "galleryPreview": {
+    "badge": "Visual Archive",
     "title": "Community Gallery",
     "subtitle": "Moments of civic participation, education assemblies, and community outreach",
     "viewFull": "View Full Gallery"
@@ -80,14 +177,99 @@
     "placeholder": "Enter your email address",
     "button": "Subscribe to Updates",
     "success": "Thank you for subscribing! We appreciate your engagement with AMWSI.",
-    "error": "Please enter a valid email address."
+    "error": "Please enter a valid email address.",
+    "privacyNote": "We respect your privacy. No spam. You may unsubscribe at any time."
   },
   "footer": {
-    "rights": "All Rights Reserved. All Muslim Welfare Society India (AMWSI).",
-    "quickLinks": "Quick Links",
-    "programmes": "Our Programmes",
-    "getInvolved": "Get Involved",
-    "legal": "Legal & Governance",
-    "note": "A registered non-profit social welfare organisation committed to education, healthcare, and community welfare."
+    "description": "A national non-profit social welfare organisation committed to promoting educational equity, public healthcare awareness, and dignified community welfare across India.",
+    "officialChannels": "Official Channels",
+    "orgHeading": "Organisation",
+    "focusHeading": "Key Focus Areas",
+    "secretariatHeading": "Secretariat Desk",
+    "supportMission": "Support Our Mission",
+    "officeStatus": "Office Status:",
+    "officeValue": "Central Secretariat address in verification.",
+    "correspondence": "Correspondence:",
+    "workingHours": "Working Hours:",
+    "workingHoursValue": "Mon – Sat: 10:00 AM – 5:00 PM IST",
+    "viewRegistry": "View Statutory Transparency Registry",
+    "copyright": "© 2026 All Muslim Welfare Society India (AMWSI). All Rights Reserved.",
+    "maintainedBy": "Maintained & Developed by",
+    "privacyPolicy": "Privacy Policy",
+    "termsOfService": "Terms of Service",
+    "donationPolicy": "Donation Policy",
+    "governance": "Governance",
+    "disclaimer": "Disclaimer: All Muslim Welfare Society India is an independent, non-governmental, non-partisan social welfare society. Domestic contributions only.",
+    "links": {
+      "aboutOrg": "About Organisation",
+      "teamLeadership": "Our Team & Leadership",
+      "missionValues": "Mission & Core Values",
+      "trustGovernance": "Trust & Governance",
+      "photoGallery": "Photo Gallery",
+      "newsPublications": "News & Publications",
+      "eduInitiatives": "Education Initiatives",
+      "healthAwareness": "Healthcare Awareness",
+      "communityWelfare": "Community Welfare",
+      "amuCampaign": "AMU Kishanganj Campaign"
+    }
+  },
+  "pages": {
+    "about": {
+      "badge": "Institutional Profile",
+      "title": "About All Muslim Welfare Society India",
+      "subtitle": "Committed to promoting social welfare through education, public healthcare awareness, and grassroots community-focused welfare initiatives."
+    },
+    "team": {
+      "badge": "Institutional Leadership & Advisory Council",
+      "title": "Meet the People Behind Our Mission",
+      "subtitle": "Dedicated individuals working towards educational equality, healthcare awareness and community welfare.",
+      "noticeTitle": "Administrative Verification Notice",
+      "allProfiles": "All Profiles",
+      "volunteerHeading": "Join Our National Volunteer Network",
+      "volunteerDesc": "We welcome educationists, medical professionals, legal scholars, and grassroots social workers who wish to volunteer their expertise for societal advancement.",
+      "registerVolunteer": "Register as a Volunteer"
+    },
+    "programmes": {
+      "badge": "Welfare Initiatives",
+      "title": "Community Programmes & Initiatives",
+      "subtitle": "Targeted social welfare interventions spanning educational access, public health education, and dignified community support across India."
+    },
+    "campaigns": {
+      "badge": "Civic & Educational Advocacy",
+      "title": "Advocacy & Public Campaigns",
+      "subtitle": "Historical and ongoing community campaigns advancing educational opportunities, healthcare awareness, and social equity in underserved regions."
+    },
+    "news": {
+      "badge": "Media Archive & Publications",
+      "title": "News, Articles & Media Records",
+      "subtitle": "Archival opinion articles, public health reports, press coverage, and educational discourse published across English, Hindi, and Urdu media outlets."
+    },
+    "gallery": {
+      "badge": "Visual Archive",
+      "title": "Community Gallery & Archival Moments",
+      "subtitle": "Photographic documentation of civic meetings, community assemblies, educational conventions, and public health awareness drives."
+    },
+    "getInvolved": {
+      "badge": "Community Engagement",
+      "title": "Get Involved with AMWSI",
+      "subtitle": "Step forward as a volunteer or apply for official membership to strengthen education, healthcare awareness, and social welfare across India.",
+      "volunteerTab": "Volunteer Registration",
+      "membershipTab": "Membership Application"
+    },
+    "donate": {
+      "badge": "Voluntary Giving & Support",
+      "title": "Support Our Welfare Mission",
+      "subtitle": "Transparent, voluntary contributions enabling educational access, community health awareness, and dignified humanitarian relief."
+    },
+    "transparency": {
+      "badge": "Institutional Accountability",
+      "title": "Trust, Governance & Transparency",
+      "subtitle": "We believe public trust is earned through uncompromising transparency. Here we openly share the statutory status of our institutional records and certifications."
+    },
+    "contact": {
+      "badge": "Secretariat Desk",
+      "title": "Contact & Inquiries",
+      "subtitle": "We welcome inquiries regarding community welfare initiatives, educational partnerships, volunteer opportunities, and institutional collaborations."
+    }
   }
 }

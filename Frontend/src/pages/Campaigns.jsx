@@ -1,37 +1,30 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { useLanguage } from '../context/LanguageContext';
 import Breadcrumb from '../components/common/Breadcrumb';
+import PageHero from '../components/common/PageHero';
 import SectionHeading from '../components/common/SectionHeading';
 import Button from '../components/common/Button';
 import { campaigns } from '../data/campaigns';
 import { Landmark, Calendar, ArrowRight, ShieldCheck, Info } from 'lucide-react';
 
 const Campaigns = () => {
+  const { t } = useLanguage();
+
   useEffect(() => {
     document.title = "Our Campaigns | All Muslim Welfare Society India (AMWSI)";
   }, []);
 
   return (
-    <div className="bg-brand-subtle/30 min-h-screen">
-      <Breadcrumb items={[{ label: "Campaigns", path: "/campaigns" }]} />
+    <div className="bg-[#FBFCF7] min-h-screen">
+      <Breadcrumb items={[{ label: t('nav.campaigns'), path: "/campaigns" }]} />
 
-      {/* Hero Banner */}
-      <section className="bg-brand-deep text-white py-16 sm:py-20 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-brand-dark/95 via-brand-deep to-brand-forest/90" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
-          <div className="max-w-3xl space-y-4">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-white/10 text-brand-gold border border-brand-gold/30">
-              Civic & Educational Advocacy
-            </span>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold font-heading text-white tracking-tight leading-tight">
-              Advocacy & Public Campaigns
-            </h1>
-            <p className="text-base sm:text-lg text-brand-light/90 leading-relaxed">
-              Historical and ongoing community campaigns advancing educational opportunities, healthcare awareness, and social equity in underserved regions.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        badge={t('pages.campaigns.badge')}
+        title={t('pages.campaigns.title')}
+        subtitle={t('pages.campaigns.subtitle')}
+        backgroundImage="/images/amu-kishanganj-delegation-outdoor.jpg"
+      />
 
       {/* Neutral Non-Partisan Disclaimer */}
       <section className="bg-white border-b border-brand-border py-4">

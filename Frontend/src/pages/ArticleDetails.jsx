@@ -46,7 +46,7 @@ const ArticleDetails = () => {
     .slice(0, 2);
 
   return (
-    <div className={`bg-brand-subtle/30 min-h-screen ${article.isRtl ? 'rtl' : ''}`}>
+    <div className={`bg-[#FBFCF7] min-h-screen ${article.isRtl ? 'rtl' : ''}`}>
       <Breadcrumb
         items={[
           { label: "News & Media", path: "/news" },
@@ -56,7 +56,7 @@ const ArticleDetails = () => {
       />
 
       {/* Article Header Banner */}
-      <section className="bg-brand-deep text-white py-14 sm:py-18 relative overflow-hidden">
+      <section className="emerald-band text-white py-14 sm:py-18 relative overflow-hidden border-b border-white/10">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10 space-y-6">
           
           <div className="flex flex-wrap items-center gap-2">

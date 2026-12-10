@@ -31,7 +31,7 @@ const CampaignDetails = () => {
   }
 
   return (
-    <div className="bg-brand-subtle/30 min-h-screen">
+    <div className="bg-[#FBFCF7] min-h-screen">
       <Breadcrumb
         items={[
           { label: "Campaigns", path: "/campaigns" },
@@ -40,7 +40,7 @@ const CampaignDetails = () => {
       />
 
       {/* Hero Banner */}
-      <section className="bg-brand-deep text-white py-16 sm:py-20 relative overflow-hidden">
+      <section className="emerald-band text-white py-16 sm:py-20 relative overflow-hidden border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
           <div className="max-w-3xl space-y-4">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-white/10 text-brand-gold border border-brand-gold/30">

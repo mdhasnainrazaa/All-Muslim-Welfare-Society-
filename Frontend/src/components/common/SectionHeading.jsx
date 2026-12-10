@@ -15,35 +15,37 @@ const SectionHeading = ({
   };
 
   return (
-    <div className={`flex flex-col max-w-3xl mb-12 sm:mb-16 ${alignClasses[align]} ${className}`}>
+    <div className={`flex flex-col max-w-3xl mb-12 sm:mb-14 ${alignClasses[align]} ${className}`}>
       {badge && (
-        <span className={`inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider mb-3.5 border ${
-          light 
-            ? 'bg-white/10 text-brand-gold border-white/20' 
-            : 'bg-brand-light text-brand-deep border-brand-deep/20'
-        }`}>
-          <span className="w-1.5 h-1.5 rounded-full bg-brand-gold animate-pulse"></span>
-          {badge}
-        </span>
+        <div
+          className={`inline-flex items-center gap-2.5 text-[11.5px] font-extrabold uppercase tracking-[0.14em] mb-3.5 ${
+            light ? 'text-[#E7C67A]' : 'text-[#B08738]'
+          }`}
+        >
+          <span className={`h-[1.5px] w-5 rounded-full ${light ? 'bg-[#E7C67A]/70' : 'bg-[#B08738]/70'}`} />
+          <span>{badge}</span>
+          {align === 'center' && (
+            <span className={`h-[1.5px] w-5 rounded-full ${light ? 'bg-[#E7C67A]/70' : 'bg-[#B08738]/70'}`} />
+          )}
+        </div>
       )}
 
       {title && (
-        <h2 className={`text-2xl sm:text-3xl md:text-4xl font-extrabold font-heading tracking-tight leading-tight mb-4 ${
-          light ? 'text-white' : 'text-brand-dark'
-        }`}>
+        <h2
+          className={`text-2xl sm:text-3xl md:text-[40px] font-extrabold font-heading tracking-[-0.03em] leading-[1.16] mb-3.5 ${
+            light ? 'text-white' : 'text-[#10261D]'
+          }`}
+        >
           {title}
         </h2>
       )}
 
-      {/* Decorative hairline */}
-      <div className={`w-12 h-1 rounded-full mb-4 ${light ? 'bg-brand-gold' : 'bg-brand-gold'} ${
-        align === 'center' ? 'mx-auto' : align === 'right' ? 'ml-auto' : ''
-      }`} />
-
       {subtitle && (
-        <p className={`text-base sm:text-lg leading-relaxed ${
-          light ? 'text-brand-light/90' : 'text-brand-secondaryText'
-        }`}>
+        <p
+          className={`text-base sm:text-[17px] leading-[1.68] max-w-2xl ${
+            light ? 'text-[#D9E7E0]' : 'text-[#476356]'
+          }`}
+        >
           {subtitle}
         </p>
       )}

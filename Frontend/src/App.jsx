@@ -31,7 +31,7 @@ function App() {
     <LanguageProvider>
       <BrowserRouter>
         <ScrollToTopOnRoute />
-        <div className="min-h-screen flex flex-col bg-[#FCFAF5]">
+        <div className="min-h-screen flex flex-col bg-[#FBFCF7] text-[#14372C]">
           <Header />
           <main className="flex-1">
             <Routes>

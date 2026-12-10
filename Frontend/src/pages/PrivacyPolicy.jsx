@@ -8,7 +8,7 @@ const PrivacyPolicy = () => {
   }, []);
 
   return (
-    <div className="bg-brand-subtle/30 min-h-screen">
+    <div className="bg-[#FBFCF7] min-h-screen">
       <Breadcrumb items={[{ label: "Privacy Policy", path: "/privacy-policy" }]} />
 
       <section className="py-14 sm:py-20">

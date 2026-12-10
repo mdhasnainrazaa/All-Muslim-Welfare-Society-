@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
+import { useLanguage } from '../context/LanguageContext';
 import Breadcrumb from '../components/common/Breadcrumb';
+import PageHero from '../components/common/PageHero';
 import SectionHeading from '../components/common/SectionHeading';
 import Button from '../components/common/Button';
 import { 
@@ -29,6 +31,7 @@ const donationCategories = [
 const presetAmounts = [500, 1000, 2500, 5000, 10000];
 
 const Donate = () => {
+  const { t } = useLanguage();
   const [selectedCategory, setSelectedCategory] = useState("general");
   const [amount, setAmount] = useState(2500);
   const [customAmount, setCustomAmount] = useState("");
@@ -57,25 +60,14 @@ const Donate = () => {
   };
 
   return (
-    <div className="bg-brand-subtle/30 min-h-screen">
-      <Breadcrumb items={[{ label: "Support Our Mission", path: "/donate" }]} />
+    <div className="bg-[#FBFCF7] min-h-screen">
+      <Breadcrumb items={[{ label: t('nav.donateNow'), path: "/donate" }]} />
 
-      {/* Hero Banner */}
-      <section className="bg-brand-deep text-white py-14 sm:py-18 relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
-          <div className="max-w-3xl space-y-4">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-white/10 text-brand-gold border border-brand-gold/30">
-              Voluntary Giving & Support
-            </span>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold font-heading text-white tracking-tight leading-tight">
-              Support Our Welfare Mission
-            </h1>
-            <p className="text-base sm:text-lg text-brand-light/90 leading-relaxed">
-              Transparent, voluntary contributions enabling educational access, community health awareness, and dignified humanitarian relief.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        badge={t('pages.donate.badge')}
+        title={t('pages.donate.title')}
+        subtitle={t('pages.donate.subtitle')}
+      />
 
       {/* CRITICAL STATUTORY DISCLAIMER BANNER */}
       <section className="bg-amber-50 border-b border-amber-200 py-5">
