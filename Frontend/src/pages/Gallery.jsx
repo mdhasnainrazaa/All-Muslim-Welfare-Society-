@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useLanguage } from '../context/LanguageContext';
+import SeoHead from '../components/common/SeoHead';
+import { buildBreadcrumbSchema, buildWebPageSchema } from '../seo/schema';
 import Breadcrumb from '../components/common/Breadcrumb';
 import PageHero from '../components/common/PageHero';
 import SectionHeading from '../components/common/SectionHeading';
@@ -20,10 +22,8 @@ const Gallery = () => {
   const { t } = useLanguage();
   const [activeCategory, setActiveCategory] = useState("all");
   const [selectedImageIndex, setSelectedImageIndex] = useState(null);
-
-  useEffect(() => {
-    document.title = "Photo Gallery & Visual Archive | AMWSI";
-  }, []);
+  const title = "Photo Gallery & Visual Archive | AMWSI";
+  const description = "Browse historical photographs, press clippings, and community outreach documentation from All Muslim Welfare Society India (AMWSI).";
 
   const filteredItems = activeCategory === "all"
     ? galleryItems
@@ -67,6 +67,16 @@ const Gallery = () => {
 
   return (
     <div className="bg-[#FBFCF7] min-h-screen">
+      <SeoHead
+        title={title}
+        description={description}
+        path="/gallery"
+        image="/images/community-indoor-gathering.jpg"
+        jsonLd={[
+          buildWebPageSchema({ type: "CollectionPage", title, description, path: "/gallery" }),
+          buildBreadcrumbSchema([{ label: "Gallery", path: "/gallery" }])
+        ]}
+      />
       <Breadcrumb items={[{ label: t('nav.gallery'), path: "/gallery" }]} />
 
       <PageHero

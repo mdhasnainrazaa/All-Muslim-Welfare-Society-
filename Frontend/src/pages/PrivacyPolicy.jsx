@@ -1,14 +1,27 @@
 import React, { useEffect } from 'react';
+import SeoHead from '../components/common/SeoHead';
+import { buildBreadcrumbSchema, buildWebPageSchema } from '../seo/schema';
 import Breadcrumb from '../components/common/Breadcrumb';
 
 const PrivacyPolicy = () => {
+  const title = "Privacy Policy | AMWSI";
+  const description = "Read the Privacy Policy for All Muslim Welfare Society India (AMWSI), covering data collection, volunteer inquiries, and supporter privacy.";
+
   useEffect(() => {
-    document.title = "Privacy Policy | All Muslim Welfare Society India";
-    window.scrollTo(0, 0);
+    if (typeof window !== 'undefined') window.scrollTo(0, 0);
   }, []);
 
   return (
     <div className="bg-[#FBFCF7] min-h-screen">
+      <SeoHead
+        title={title}
+        description={description}
+        path="/privacy-policy"
+        jsonLd={[
+          buildWebPageSchema({ type: "WebPage", title, description, path: "/privacy-policy" }),
+          buildBreadcrumbSchema([{ label: "Privacy Policy", path: "/privacy-policy" }])
+        ]}
+      />
       <Breadcrumb items={[{ label: "Privacy Policy", path: "/privacy-policy" }]} />
 
       <section className="py-14 sm:py-20">

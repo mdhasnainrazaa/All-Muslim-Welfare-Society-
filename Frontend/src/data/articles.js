@@ -8,7 +8,7 @@
  * - Multilingual support for English, Hindi, and Urdu (RTL layout ready).
  */
 
-import { CONTENT_STATUS } from './organisation';
+import { CONTENT_STATUS } from './organisation.js';
 
 export const articles = [
   {
@@ -45,12 +45,12 @@ export const articles = [
           The second wave of the COVID-19 pandemic in mid-2021 laid bare the profound structural fragilities within our socio-economic and public health systems. Beyond the immediate statistics, it necessitated a reflective assessment of national priorities. As India faced unprecedented humanitarian challenges, three foundational pillars emerged as urgent imperatives for recovery and resilient nation-building.
         </p>
 
-        <h3 id="context" class="text-2xl font-bold font-heading text-brand-dark mt-8 mb-4 border-b border-brand-border pb-2">The Unprecedented Crisis</h3>
+        <h2 id="context" class="text-2xl font-bold font-heading text-brand-dark mt-8 mb-4 border-b border-brand-border pb-2">The Unprecedented Crisis</h2>
         <p>
           The pandemic disrupted lives across every demographic boundary, but its brunt was borne disproportionately by vulnerable households in semi-urban and rural areas. Daily wage earners, subsistence farmers, and children enrolled in under-resourced schools faced cumulative shocks spanning health emergencies, loss of livelihood, and total educational disruption.
         </p>
 
-        <h3 id="priority-1" class="text-2xl font-bold font-heading text-brand-dark mt-8 mb-4 border-b border-brand-border pb-2">1. Healthcare Infrastructure and Public Health</h3>
+        <h2 id="priority-1" class="text-2xl font-bold font-heading text-brand-dark mt-8 mb-4 border-b border-brand-border pb-2">1. Healthcare Infrastructure and Public Health</h2>
         <p>
           The most immediate lesson of the crisis was the critical need to decentralize medical capacity. Primary Health Centres (PHCs) and Community Health Centres (CHCs) in rural hinterlands require robust emergency infrastructure, steady supplies of oxygen, essential drugs, and adequately trained medical personnel. Public health cannot remain an afterthought; it must be treated as the foremost national investment.
         </p>
@@ -58,7 +58,7 @@ export const articles = [
           Simultaneously, public health awareness, counter-misinformation drives, and community-led health communication are essential to ensure that timely medical intervention replaces panic and superstition during infectious outbreaks.
         </p>
 
-        <h3 id="priority-2" class="text-2xl font-bold font-heading text-brand-dark mt-8 mb-4 border-b border-brand-border pb-2">2. Agriculture and Rural Economic Support</h3>
+        <h2 id="priority-2" class="text-2xl font-bold font-heading text-brand-dark mt-8 mb-4 border-b border-brand-border pb-2">2. Agriculture and Rural Economic Support</h2>
         <p>
           Throughout the stringent lockdowns, the agricultural sector served as the primary economic stabilizer for millions of reverse-migrating workers. Strengthening rural supply chains, ensuring fair remunerative prices, and facilitating localized agro-processing units are vital to preventing rural insolvency.
         </p>
@@ -66,7 +66,7 @@ export const articles = [
           Sustainable rural economies demand targeted micro-credit facilities, direct farmer-to-market linkage mechanisms, and decentralized storage facilities to insulate rural families against economic shocks.
         </p>
 
-        <h3 id="priority-3" class="text-2xl font-bold font-heading text-brand-dark mt-8 mb-4 border-b border-brand-border pb-2">3. Education and Learning Development</h3>
+        <h2 id="priority-3" class="text-2xl font-bold font-heading text-brand-dark mt-8 mb-4 border-b border-brand-border pb-2">3. Education and Learning Development</h2>
         <p>
           Perhaps the most enduring, quiet tragedy of the pandemic was the severe digital divide in schooling. While urban pupils transitioned with relative ease to digital learning, millions of rural and economically disadvantaged children experienced an absolute hiatus in formal schooling.
         </p>
@@ -74,7 +74,7 @@ export const articles = [
           The solution requires urgent remedial education programs, community study spaces, and targeted literacy interventions to prevent irreversible generational learning loss. Bridging the digital divide with affordable learning tools and community-based volunteer mentors is indispensable.
         </p>
 
-        <h3 id="conclusion" class="text-2xl font-bold font-heading text-brand-dark mt-8 mb-4 border-b border-brand-border pb-2">Strategic Roadmap Ahead</h3>
+        <h2 id="conclusion" class="text-2xl font-bold font-heading text-brand-dark mt-8 mb-4 border-b border-brand-border pb-2">Strategic Roadmap Ahead</h2>
         <p>
           Moving forward requires a collective, non-partisan synergy between government apparatus, civil society organizations, philanthropic institutions, and community leadership. Rebuilding our collective fabric depends on whether we treat healthcare, agriculture, and education not as disparate sectors, but as indivisible human rights essential for national progress.
         </p>
@@ -113,17 +113,17 @@ export const articles = [
           عالمی وبا کورونا نے پوری انسانیت کو جھنجھوڑ کر رکھ دیا ہے۔ ہندوستان میں دوسری لہر کے دوران جو المناک مناظر سامنے آئے، انہوں نے ہمارے سماجی اور طبی نظام کی کمزوریوں کو عیاں کر دیا۔ خصوصاً پس ماندہ اور دیہی طبقات کے لیے یہ وقت انتہائی صبر آزما اور بیداری کا متقاضی ہے۔
         </p>
 
-        <h3 id="ur-intro" class="text-2xl font-bold text-brand-dark mt-8 mb-4 border-b border-brand-border pb-2">موجودہ بحران اور زمینی حقائق</h3>
+        <h2 id="ur-intro" class="text-2xl font-bold text-brand-dark mt-8 mb-4 border-b border-brand-border pb-2">موجودہ بحران اور زمینی حقائق</h2>
         <p class="leading-loose">
           دیہی ہندوستان میں جہاں بنیادی صحت مراکز پر وسائل کی قلت ہے، وہاں عوام کو بروقت معلومات اور طبی امداد پہنچانا اولین ترجیح ہونی چاہیے۔ ضرورت اس بات کی ہے کہ سماجی ادارے اور باشعور نوجوان آگے آئیں اور عوام کو وبا سے بچاؤ، ماسک کے استعمال، اور حفاظتی ٹیکہ کاری کی ترغیب دیں۔
         </p>
 
-        <h3 id="ur-health" class="text-2xl font-bold text-brand-dark mt-8 mb-4 border-b border-brand-border pb-2">صحت کا نظام اور دیہی علاقے</h3>
+        <h2 id="ur-health" class="text-2xl font-bold text-brand-dark mt-8 mb-4 border-b border-brand-border pb-2">صحت کا نظام اور دیہی علاقے</h2>
         <p class="leading-loose">
           علاج معالجے کے ساتھ ساتھ غربت زدہ خاندانوں کی معاشی مدد بھی اشد ضروری ہے۔ لاک ڈاؤن اور روزگار کے بحران نے روزانہ اجرت کمانے والوں کو سخت متاثر کیا ہے۔ ایسے میں باہمی تعاون، امداد باہمی اور انسانی ہمدردی کا مظاہرہ کرنا ہمارا اخلاقی و سماجی فریضہ ہے۔
         </p>
 
-        <h3 id="ur-edu" class="text-2xl font-bold text-brand-dark mt-8 mb-4 border-b border-brand-border pb-2">تعلیم کا تحفظ اور آئندہ لائحہ عمل</h3>
+        <h2 id="ur-edu" class="text-2xl font-bold text-brand-dark mt-8 mb-4 border-b border-brand-border pb-2">تعلیم کا تحفظ اور آئندہ لائحہ عمل</h2>
         <p class="leading-loose">
           صحت کے ساتھ ساتھ ہمارے نونہالوں کی تعلیم کا نقصان بھی ایک خاموش المیہ ہے۔ اسکولوں کی بندش کی وجہ سے غریب گھرانوں کے بچے تعلیم سے دور ہو رہے ہیں۔ سماجی تنظیموں کو چاہیے کہ وہ مقامی سطح پر چھوٹے تعلیمی حلقے قائم کریں تاکہ بچوں کے تعلیمی تسلسل کو برقرار رکھا جا سکے۔
         </p>
@@ -162,17 +162,17 @@ export const articles = [
           मई 2021 में कोरोना की दूसरी लहर ने पूरे देश को हिलाकर रख दिया। शहरों के साथ-साथ इसका असर बिहार और सीमांचल के दूरदराज ग्रामीण इलाकों में भी बेहद गंभीर रूप से देखा गया। इस आपदा ने साबित कर दिया कि जमीनी स्तर पर स्वास्थ्य ढांचे को मजबूत करना कितना आवश्यक है।
         </p>
 
-        <h3 id="hi-intro" class="text-2xl font-bold font-heading text-brand-dark mt-8 mb-4 border-b border-brand-border pb-2">ग्रामीण क्षेत्रों में स्वास्थ्य की स्थिति</h3>
+        <h2 id="hi-intro" class="text-2xl font-bold font-heading text-brand-dark mt-8 mb-4 border-b border-brand-border pb-2">ग्रामीण क्षेत्रों में स्वास्थ्य की स्थिति</h2>
         <p class="leading-relaxed">
           प्राथमिक स्वास्थ्य केंद्रों (PHC) में आवश्यक दवाओं, ऑक्सीजन और प्रशिक्षित स्वास्थ्य कर्मियों की निरंतर उपलब्धता सुनिश्चित की जानी चाहिए। ग्रामीण जनता में महामारी के प्रति वैज्ञानिक दृष्टिकोण और स्वच्छता की आदतें विकसित करना सबसे बड़ा रक्षा कवच है।
         </p>
 
-        <h3 id="hi-community" class="text-2xl font-bold font-heading text-brand-dark mt-8 mb-4 border-b border-brand-border pb-2">सामुदायिक सहयोग और जागरूकता</h3>
+        <h2 id="hi-community" class="text-2xl font-bold font-heading text-brand-dark mt-8 mb-4 border-b border-brand-border pb-2">सामुदायिक सहयोग और जागरूकता</h2>
         <p class="leading-relaxed">
           सच्ची सामाजिक सेवा वही है जो संकट के समय सबसे कमजोर व्यक्ति के काम आए। इस कठिन समय में समाज के सक्षम लोगों, सामाजिक संगठनों और युवाओं को मिलकर जरूरतमंद परिवारों तक राशन, दवा और सही जानकारी पहुंचाने का बीड़ा उठाना चाहिए।
         </p>
 
-        <h3 id="hi-education" class="text-2xl font-bold font-heading text-brand-dark mt-8 mb-4 border-b border-brand-border pb-2">शिक्षा के नुकसान की भरपाई</h3>
+        <h2 id="hi-education" class="text-2xl font-bold font-heading text-brand-dark mt-8 mb-4 border-b border-brand-border pb-2">शिक्षा के नुकसान की भरपाई</h2>
         <p class="leading-relaxed">
           लगातार स्कूल बंद रहने से गरीब परिवारों के बच्चों की पढ़ाई में भारी व्यवधान आया है। जब तक स्थिति सामान्य नहीं होती, स्थानीय स्तर पर छोटे-छोटे अध्ययन समूहों के माध्यम से बुनियादी पठन-पाठन जारी रखने की आवश्यकता है।
         </p>
@@ -209,7 +209,7 @@ export const articles = [
         <p class="leading-loose">
           قوموں کی ترقی اور وقار کا راز صرف اور صرف علم اور حکمت میں پوشیدہ ہے۔ دور حاضر میں وہ قومیں کبھی سرخرو نہیں ہو سکتیں جو اپنے نونہالوں کو جدید تعلیم اور اخلاقی تربیت سے محروم رکھیں۔
         </p>
-        <h3 id="ur-sahara-edu" class="text-2xl font-bold text-brand-dark mt-8 mb-4 border-b border-brand-border pb-2">تعلیم کا بنیادی کردار</h3>
+        <h2 id="ur-sahara-edu" class="text-2xl font-bold text-brand-dark mt-8 mb-4 border-b border-brand-border pb-2">تعلیم کا بنیادی کردار</h2>
         <p class="leading-loose">
           ضرورت اس امر کی ہے کہ ہم اپنے وسائل کا رخ تعلیمی بیداری کی طرف موڑیں۔ سرکاری وظائف اور اسکالرشپ سے متعلق آگاہی مہمات چلائی جائیں تاکہ مستحق طلبہ مالی تنگی کے سبب تعلیم ادھوری نہ چھوڑیں۔
         </p>
@@ -247,11 +247,11 @@ export const articles = [
         <p>
           The establishment of the Aligarh Muslim University (AMU) Centre in Kishanganj represents one of the most prominent civil society and community-driven higher education achievements in modern Bihar.
         </p>
-        <h3 id="history" class="text-2xl font-bold font-heading text-brand-dark mt-8 mb-4 border-b border-brand-border pb-2">Origins of the Movement</h3>
+        <h2 id="history" class="text-2xl font-bold font-heading text-brand-dark mt-8 mb-4 border-b border-brand-border pb-2">Origins of the Movement</h2>
         <p>
           Kishanganj and the broader Seemanchal zone have historically registered among the lowest literacy rates in the country. The demand for an AMU centre rallied students, educationists, and community elders across party lines.
         </p>
-        <h3 id="timeline-recap" class="text-2xl font-bold font-heading text-brand-dark mt-8 mb-4 border-b border-brand-border pb-2">Key Milestones (2011-2014)</h3>
+        <h2 id="timeline-recap" class="text-2xl font-bold font-heading text-brand-dark mt-8 mb-4 border-b border-brand-border pb-2">Key Milestones (2011-2014)</h2>
         <p>
           In 2011, after sustained public memorandums and community assemblies, the Bihar State Cabinet cleared 224 acres of land in Kishanganj. In early 2014, the centre formally commenced its first batch of academic programs.
         </p>

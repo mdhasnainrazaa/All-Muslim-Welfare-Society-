@@ -64,22 +64,6 @@ const Footer = () => {
                 >
                   <Facebook className="w-5 h-5" />
                 </a>
-
-                <span
-                  className="w-11 h-11 rounded-xl bg-[#12352A]/60 border border-white/10 text-[#B5C6BE]/45 flex items-center justify-center cursor-not-allowed"
-                  title="YouTube (Official Link Pending)"
-                  aria-label="YouTube (Official Link Pending)"
-                >
-                  <Youtube className="w-5 h-5" />
-                </span>
-
-                <span
-                  className="w-11 h-11 rounded-xl bg-[#12352A]/60 border border-white/10 text-[#B5C6BE]/45 flex items-center justify-center cursor-not-allowed"
-                  title="Instagram (Official Link Pending)"
-                  aria-label="Instagram (Official Link Pending)"
-                >
-                  <Instagram className="w-5 h-5" />
-                </span>
               </div>
             </div>
           </div>

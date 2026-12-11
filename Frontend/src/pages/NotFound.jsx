@@ -1,11 +1,18 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import SeoHead from '../components/common/SeoHead';
 import Button from '../components/common/Button';
 import { Home, ArrowLeft } from 'lucide-react';
 
 const NotFound = () => {
   return (
     <div className="bg-brand-cream/30 min-h-[70vh] flex items-center justify-center py-16 px-4">
+      <SeoHead
+        title="Page not found | AMWSI"
+        description="The requested page could not be found on All Muslim Welfare Society India (AMWSI)."
+        path="/404"
+        noindex={true}
+      />
       <div className="max-w-md w-full bg-white rounded-3xl p-8 sm:p-10 border border-brand-border shadow-card text-center space-y-6">
         <div className="w-16 h-16 rounded-2xl bg-brand-light text-brand-deep flex items-center justify-center mx-auto text-2xl font-extrabold font-heading">
           404

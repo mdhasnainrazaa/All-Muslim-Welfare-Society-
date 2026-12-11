@@ -1,5 +1,9 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { useLanguage } from '../context/LanguageContext';
+import SeoHead from '../components/common/SeoHead';
+import { buildBreadcrumbSchema, buildWebPageSchema, buildFaqSchema } from '../seo/schema';
+import { getFaqsByIds, transparencyFaqIds } from '../data/faqs';
+import FaqSection from '../components/common/FaqSection';
 import Breadcrumb from '../components/common/Breadcrumb';
 import PageHero from '../components/common/PageHero';
 import SectionHeading from '../components/common/SectionHeading';
@@ -101,13 +105,22 @@ const complianceDocuments = [
 
 const Transparency = () => {
   const { t } = useLanguage();
-
-  useEffect(() => {
-    document.title = "Trust & Governance (Transparency) | AMWSI";
-  }, []);
+  const title = "Trust & Governance | AMWSI";
+  const description = "Review AMWSI statutory compliance status, governance disclosures, financial transparency protocols, and domestic donation guidelines.";
+  const transparencyFaqs = getFaqsByIds(transparencyFaqIds);
 
   return (
     <div className="bg-[#FBFCF7] min-h-screen">
+      <SeoHead
+        title={title}
+        description={description}
+        path="/transparency"
+        jsonLd={[
+          buildWebPageSchema({ type: "WebPage", title, description, path: "/transparency" }),
+          buildBreadcrumbSchema([{ label: "Trust & Governance", path: "/transparency" }]),
+          buildFaqSchema(transparencyFaqs)
+        ]}
+      />
       <Breadcrumb items={[{ label: t('nav.transparency'), path: "/transparency" }]} />
 
       {/* Hero Banner */}
@@ -213,6 +226,8 @@ const Transparency = () => {
 
         </div>
       </section>
+
+      <FaqSection faqs={transparencyFaqs} heading="Governance & Transparency FAQs" />
     </div>
   );
 };

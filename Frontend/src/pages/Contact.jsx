@@ -1,5 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
+import SeoHead from '../components/common/SeoHead';
+import { buildBreadcrumbSchema, buildWebPageSchema } from '../seo/schema';
 import Breadcrumb from '../components/common/Breadcrumb';
 import PageHero from '../components/common/PageHero';
 import Button from '../components/common/Button';
@@ -43,10 +45,8 @@ const Contact = () => {
   });
   const [status, setStatus] = useState('idle'); // idle | submitting | success | error
   const [errorMsg, setErrorMsg] = useState('');
-
-  useEffect(() => {
-    document.title = 'Contact & Inquiries | All Muslim Welfare Society India';
-  }, []);
+  const title = "Contact & Inquiries | AMWSI";
+  const description = "Contact All Muslim Welfare Society India (AMWSI) for education, healthcare awareness, volunteer, partnership, and general welfare inquiries.";
 
   const handleTopicSelect = (topicLabel) => {
     setFormData((prev) => ({ ...prev, subject: topicLabel }));
@@ -96,6 +96,16 @@ const Contact = () => {
 
   return (
     <div className="bg-[#FBFCF7] min-h-screen">
+      <SeoHead
+        title={title}
+        description={description}
+        path="/contact"
+        image="/images/community-night-outreach.jpg"
+        jsonLd={[
+          buildWebPageSchema({ type: "ContactPage", title, description, path: "/contact" }),
+          buildBreadcrumbSchema([{ label: "Contact", path: "/contact" }])
+        ]}
+      />
       <Breadcrumb items={[{ label: t('nav.contact'), path: '/contact' }]} />
 
       <PageHero

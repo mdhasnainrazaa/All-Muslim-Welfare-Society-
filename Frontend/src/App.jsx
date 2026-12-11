@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { Routes, Route } from 'react-router-dom';
 import { LanguageProvider } from './context/LanguageContext';
 import Header from './components/common/Header';
 import Footer from './components/common/Footer';
@@ -29,36 +29,34 @@ import NotFound from './pages/NotFound';
 function App() {
   return (
     <LanguageProvider>
-      <BrowserRouter>
-        <ScrollToTopOnRoute />
-        <div className="min-h-screen flex flex-col bg-[#FBFCF7] text-[#14372C]">
-          <Header />
-          <main className="flex-1">
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/about" element={<About />} />
-              <Route path="/team" element={<Team />} />
-              <Route path="/programmes" element={<Programmes />} />
-              <Route path="/programmes/:slug" element={<ProgrammeDetails />} />
-              <Route path="/campaigns" element={<Campaigns />} />
-              <Route path="/campaigns/:slug" element={<CampaignDetails />} />
-              <Route path="/news" element={<News />} />
-              <Route path="/news/:slug" element={<ArticleDetails />} />
-              <Route path="/gallery" element={<Gallery />} />
-              <Route path="/get-involved" element={<GetInvolved />} />
-              <Route path="/donate" element={<Donate />} />
-              <Route path="/transparency" element={<Transparency />} />
-              <Route path="/contact" element={<Contact />} />
-              <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-              <Route path="/terms" element={<Terms />} />
-              <Route path="/refund-policy" element={<RefundPolicy />} />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </main>
-          <Footer />
-          <BackToTop />
-        </div>
-      </BrowserRouter>
+      <ScrollToTopOnRoute />
+      <div className="min-h-screen flex flex-col bg-[#FBFCF7] text-[#14372C]">
+        <Header />
+        <main className="flex-1">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/team" element={<Team />} />
+            <Route path="/programmes" element={<Programmes />} />
+            <Route path="/programmes/:slug" element={<ProgrammeDetails />} />
+            <Route path="/campaigns" element={<Campaigns />} />
+            <Route path="/campaigns/:slug" element={<CampaignDetails />} />
+            <Route path="/news" element={<News />} />
+            <Route path="/news/:slug" element={<ArticleDetails />} />
+            <Route path="/gallery" element={<Gallery />} />
+            <Route path="/get-involved" element={<GetInvolved />} />
+            <Route path="/donate" element={<Donate />} />
+            <Route path="/transparency" element={<Transparency />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+            <Route path="/terms" element={<Terms />} />
+            <Route path="/refund-policy" element={<RefundPolicy />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </main>
+        <Footer />
+        <BackToTop />
+      </div>
     </LanguageProvider>
   );
 }

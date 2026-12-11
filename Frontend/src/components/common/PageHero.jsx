@@ -9,6 +9,7 @@ const PageHero = ({ badge, title, subtitle, backgroundImage, imageAlt, children 
           <img
             src={backgroundImage}
             alt={imageAlt || title}
+            decoding="async"
             className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
           />
           <div

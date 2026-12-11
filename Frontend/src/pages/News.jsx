@@ -1,6 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
+import SeoHead from '../components/common/SeoHead';
+import { buildBreadcrumbSchema, buildWebPageSchema } from '../seo/schema';
 import Breadcrumb from '../components/common/Breadcrumb';
 import PageHero from '../components/common/PageHero';
 import SectionHeading from '../components/common/SectionHeading';
@@ -29,10 +31,8 @@ const News = () => {
   const { t } = useLanguage();
   const [activeCategory, setActiveCategory] = useState("All");
   const [activeLang, setActiveLang] = useState("all");
-
-  useEffect(() => {
-    document.title = "News, Articles & Media Archive | AMWSI";
-  }, []);
+  const title = "News & Media Archive | AMWSI";
+  const description = "Read published articles, press coverage, and historical media archives from All Muslim Welfare Society India (AMWSI) in English, Hindi, and Urdu.";
 
   // Filter only published articles (no unapproved partisan commentary)
   const publishedArticles = articles.filter(a => a.published);
@@ -45,6 +45,15 @@ const News = () => {
 
   return (
     <div className="bg-[#FBFCF7] min-h-screen">
+      <SeoHead
+        title={title}
+        description={description}
+        path="/news"
+        jsonLd={[
+          buildWebPageSchema({ type: "CollectionPage", title, description, path: "/news" }),
+          buildBreadcrumbSchema([{ label: "News & Events", path: "/news" }])
+        ]}
+      />
       <Breadcrumb items={[{ label: t('nav.news'), path: "/news" }]} />
 
       <PageHero

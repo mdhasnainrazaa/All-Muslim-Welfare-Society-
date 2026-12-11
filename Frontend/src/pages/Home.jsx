@@ -1,4 +1,9 @@
-import React, { useEffect } from 'react';
+import React from 'react';
+import SeoHead from '../components/common/SeoHead';
+import { buildWebPageSchema, buildFaqSchema } from '../seo/schema';
+import { getFaqsByIds, homeFaqIds } from '../data/faqs';
+import QuickFacts from '../components/common/QuickFacts';
+import FaqSection from '../components/common/FaqSection';
 import Hero from '../components/home/Hero';
 import AboutPreview from '../components/home/AboutPreview';
 import FocusAreas from '../components/home/FocusAreas';
@@ -12,14 +17,26 @@ import GalleryPreview from '../components/home/GalleryPreview';
 import NewsletterSection from '../components/home/NewsletterSection';
 
 const Home = () => {
-  useEffect(() => {
-    document.title = "All Muslim Welfare Society India | Education, Healthcare & Social Welfare";
-  }, []);
+  const title = "All Muslim Welfare Society India | AMWSI";
+  const description = "All Muslim Welfare Society India (AMWSI) promotes social welfare through education, healthcare awareness, and community support across India.";
+  const homeFaqs = getFaqsByIds(homeFaqIds);
 
   return (
     <div className="space-y-0">
+      <SeoHead
+        title={title}
+        description={description}
+        path="/"
+        jsonLd={[
+          buildWebPageSchema({ type: "WebPage", title, description, path: "/" }),
+          buildFaqSchema(homeFaqs)
+        ]}
+      />
       {/* Section 1: Hero Banner */}
       <Hero />
+
+      {/* Answer-first Quick Facts */}
+      <QuickFacts compact />
 
       {/* Section 2: Organisation Introduction */}
       <AboutPreview />
@@ -47,6 +64,9 @@ const Home = () => {
 
       {/* Section 10: Gallery Preview */}
       <GalleryPreview />
+
+      {/* FAQ Section */}
+      <FaqSection faqs={homeFaqs} />
 
       {/* Section 11: Newsletter CTA */}
       <NewsletterSection />

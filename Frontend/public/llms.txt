@@ -1,0 +1,27 @@
+# All Muslim Welfare Society India (AMWSI)
+
+> All Muslim Welfare Society India (AMWSI) is a national-level social welfare organisation in India dedicated to Education, Healthcare Awareness, and Community Welfare for underserved and vulnerable communities.
+
+## Core Pages
+
+- [Home](https://allmuslimwelfare.com/): Overview of AMWSI's mission, focus areas, campaigns, and news.
+- [About AMWSI](https://allmuslimwelfare.com/about): Mission, vision, core values, and community-consultative approach.
+- [Team & Leadership](https://allmuslimwelfare.com/team): Executive representatives, advisory panel, and regional coordinator structure.
+- [Programmes](https://allmuslimwelfare.com/programmes): Education, public health awareness, and community upliftment initiatives.
+- [Campaigns](https://allmuslimwelfare.com/campaigns): Historical advocacy including the AMU Kishanganj Centre campaign and COVID-19 public health awareness.
+- [News & Articles](https://allmuslimwelfare.com/news): Published articles and historical press archive in English, Hindi, and Urdu.
+- [Transparency & Governance](https://allmuslimwelfare.com/transparency): Statutory compliance status, governance disclosures, and donation policy notes.
+- [Get Involved](https://allmuslimwelfare.com/get-involved): Volunteer registration and community membership pathways.
+- [Support Our Mission (Donate)](https://allmuslimwelfare.com/donate): Domestic contribution information and donor guidance (no foreign donations; 80G status pending statutory confirmation).
+- [Contact](https://allmuslimwelfare.com/contact): Official inquiry portal and secretariat working hours.
+
+## Programmes
+
+- [Educational Access & Learning Opportunity Initiative](https://allmuslimwelfare.com/programmes/education-initiative): Promoting access to education, mentorship, and learning opportunities for underserved youth.
+- [Public Health Awareness & Preventative Care Campaign](https://allmuslimwelfare.com/programmes/healthcare-awareness): Disseminating preventive health education, hygiene briefings, and public health scheme awareness.
+- [Community Upliftment & Humanitarian Welfare](https://allmuslimwelfare.com/programmes/community-welfare): Fostering social resilience, civic awareness, and humanitarian relief for vulnerable households.
+
+## Campaigns
+
+- [AMU Kishanganj Centre Campaign](https://allmuslimwelfare.com/campaigns/amu-kishanganj-centre): Historical documentation of community advocacy for the Aligarh Muslim University Kishanganj Centre in Seemanchal, Bihar (2011–2014).
+- [COVID-19 Health & Socio-Economic Awareness Campaign](https://allmuslimwelfare.com/campaigns/covid-19-public-health-awareness): Pandemic-era public health communication and rural healthcare advocacy (2020–2021).

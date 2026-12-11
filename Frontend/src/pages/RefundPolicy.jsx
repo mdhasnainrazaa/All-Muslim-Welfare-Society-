@@ -1,14 +1,27 @@
 import React, { useEffect } from 'react';
+import SeoHead from '../components/common/SeoHead';
+import { buildBreadcrumbSchema, buildWebPageSchema } from '../seo/schema';
 import Breadcrumb from '../components/common/Breadcrumb';
 
 const RefundPolicy = () => {
+  const title = "Donation & Refund Policy | AMWSI";
+  const description = "Review the Donation and Refund Policy of All Muslim Welfare Society India (AMWSI) for domestic contributions and donor support inquiries.";
+
   useEffect(() => {
-    document.title = "Donation & Refund Policy | All Muslim Welfare Society India";
-    window.scrollTo(0, 0);
+    if (typeof window !== 'undefined') window.scrollTo(0, 0);
   }, []);
 
   return (
     <div className="bg-[#FBFCF7] min-h-screen">
+      <SeoHead
+        title={title}
+        description={description}
+        path="/refund-policy"
+        jsonLd={[
+          buildWebPageSchema({ type: "WebPage", title, description, path: "/refund-policy" }),
+          buildBreadcrumbSchema([{ label: "Donation & Refund Policy", path: "/refund-policy" }])
+        ]}
+      />
       <Breadcrumb items={[{ label: "Donation & Refund Policy", path: "/refund-policy" }]} />
 
       <section className="py-14 sm:py-20">

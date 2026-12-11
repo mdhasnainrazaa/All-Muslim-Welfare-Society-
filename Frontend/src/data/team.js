@@ -8,7 +8,7 @@
  * - Show transparent administrative status without fake credentials.
  */
 
-import { CONTENT_STATUS } from './organisation';
+import { CONTENT_STATUS } from './organisation.js';
 
 export const teamCategories = [
   { id: "leadership", name: "Executive Leadership" },

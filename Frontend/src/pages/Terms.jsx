@@ -1,14 +1,27 @@
 import React, { useEffect } from 'react';
+import SeoHead from '../components/common/SeoHead';
+import { buildBreadcrumbSchema, buildWebPageSchema } from '../seo/schema';
 import Breadcrumb from '../components/common/Breadcrumb';
 
 const Terms = () => {
+  const title = "Terms & Conditions | AMWSI";
+  const description = "Read the Terms and Conditions of Use for the All Muslim Welfare Society India (AMWSI) official website and informational archives.";
+
   useEffect(() => {
-    document.title = "Terms & Conditions | All Muslim Welfare Society India";
-    window.scrollTo(0, 0);
+    if (typeof window !== 'undefined') window.scrollTo(0, 0);
   }, []);
 
   return (
     <div className="bg-[#FBFCF7] min-h-screen">
+      <SeoHead
+        title={title}
+        description={description}
+        path="/terms"
+        jsonLd={[
+          buildWebPageSchema({ type: "WebPage", title, description, path: "/terms" }),
+          buildBreadcrumbSchema([{ label: "Terms & Conditions", path: "/terms" }])
+        ]}
+      />
       <Breadcrumb items={[{ label: "Terms & Conditions", path: "/terms" }]} />
 
       <section className="py-14 sm:py-20">

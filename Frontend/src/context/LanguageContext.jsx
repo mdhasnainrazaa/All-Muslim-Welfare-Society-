@@ -8,14 +8,22 @@ const translations = { en, hi, ur };
 const LanguageContext = createContext();
 
 export const LanguageProvider = ({ children }) => {
-  const [language, setLanguage] = useState(() => {
-    return localStorage.getItem('amwsi_lang') || 'en';
-  });
+  const [language, setLanguage] = useState('en');
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const saved = window.localStorage.getItem('amwsi_lang');
+      if (saved && translations[saved] && saved !== language) {
+        setLanguage(saved);
+      }
+    }
+  }, []);
 
   const isRtl = language === 'ur';
 
   useEffect(() => {
-    localStorage.setItem('amwsi_lang', language);
+    if (typeof window === 'undefined' || typeof document === 'undefined') return;
+    window.localStorage.setItem('amwsi_lang', language);
     document.documentElement.lang = language;
     document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
     

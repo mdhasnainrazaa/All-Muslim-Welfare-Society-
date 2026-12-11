@@ -1,5 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
+import SeoHead from '../components/common/SeoHead';
+import { buildBreadcrumbSchema, buildWebPageSchema } from '../seo/schema';
 import Breadcrumb from '../components/common/Breadcrumb';
 import PageHero from '../components/common/PageHero';
 import Button from '../components/common/Button';
@@ -21,10 +23,8 @@ import {
 const Team = () => {
   const { t } = useLanguage();
   const [selectedCategory, setSelectedCategory] = useState('all');
-
-  useEffect(() => {
-    document.title = 'Our Team & Leadership | All Muslim Welfare Society India';
-  }, []);
+  const title = "Our Team & Leadership | AMWSI";
+  const description = "Meet the leadership, advisory panel, and regional coordinators guiding All Muslim Welfare Society India (AMWSI) across education and welfare initiatives.";
 
   const filteredMembers =
     selectedCategory === 'all'
@@ -216,6 +216,15 @@ const Team = () => {
 
   return (
     <div className="bg-[var(--team-ivory)] min-h-screen">
+      <SeoHead
+        title={title}
+        description={description}
+        path="/team"
+        jsonLd={[
+          buildWebPageSchema({ type: "WebPage", title, description, path: "/team" }),
+          buildBreadcrumbSchema([{ label: "Our Team", path: "/team" }])
+        ]}
+      />
       <Breadcrumb items={[{ label: t('nav.team'), path: '/team' }]} />
 
       {/* 3. Leadership Hero Section */}

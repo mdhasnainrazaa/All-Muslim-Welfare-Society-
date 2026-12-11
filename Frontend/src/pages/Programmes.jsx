@@ -1,6 +1,8 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
+import SeoHead from '../components/common/SeoHead';
+import { buildBreadcrumbSchema, buildWebPageSchema } from '../seo/schema';
 import Breadcrumb from '../components/common/Breadcrumb';
 import PageHero from '../components/common/PageHero';
 import SectionHeading from '../components/common/SectionHeading';
@@ -25,13 +27,20 @@ const categoryIcons = {
 
 const Programmes = () => {
   const { t } = useLanguage();
-
-  useEffect(() => {
-    document.title = "Our Programmes | All Muslim Welfare Society India (AMWSI)";
-  }, []);
+  const title = "Our Programmes | AMWSI";
+  const description = "Explore AMWSI programmes in educational access, public health awareness, and community upliftment supporting underserved families across India.";
 
   return (
     <div className="bg-[#FBFCF7] min-h-screen">
+      <SeoHead
+        title={title}
+        description={description}
+        path="/programmes"
+        jsonLd={[
+          buildWebPageSchema({ type: "CollectionPage", title, description, path: "/programmes" }),
+          buildBreadcrumbSchema([{ label: "Programmes", path: "/programmes" }])
+        ]}
+      />
       <Breadcrumb items={[{ label: t('nav.programmes'), path: "/programmes" }]} />
 
       <PageHero

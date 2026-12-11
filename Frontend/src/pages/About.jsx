@@ -1,5 +1,10 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { useLanguage } from '../context/LanguageContext';
+import SeoHead from '../components/common/SeoHead';
+import { buildBreadcrumbSchema, buildWebPageSchema, buildFaqSchema } from '../seo/schema';
+import { getFaqsByIds, aboutFaqIds } from '../data/faqs';
+import QuickFacts from '../components/common/QuickFacts';
+import FaqSection from '../components/common/FaqSection';
 import Breadcrumb from '../components/common/Breadcrumb';
 import PageHero from '../components/common/PageHero';
 import SectionHeading from '../components/common/SectionHeading';
@@ -32,13 +37,23 @@ const valueIcons = {
 
 const About = () => {
   const { t } = useLanguage();
-
-  useEffect(() => {
-    document.title = "About Us | All Muslim Welfare Society India (AMWSI)";
-  }, []);
+  const title = "About Us | AMWSI";
+  const description = "Learn about All Muslim Welfare Society India (AMWSI), our mission, vision, core values, and community-consultative social welfare work across India.";
+  const aboutFaqs = getFaqsByIds(aboutFaqIds);
 
   return (
     <div className="bg-[#FBFCF7] min-h-screen">
+      <SeoHead
+        title={title}
+        description={description}
+        path="/about"
+        image="/images/human-rights-day-felicitation-2018.jpg"
+        jsonLd={[
+          buildWebPageSchema({ type: "AboutPage", title, description, path: "/about" }),
+          buildBreadcrumbSchema([{ label: "About Us", path: "/about" }]),
+          buildFaqSchema(aboutFaqs)
+        ]}
+      />
       {/* Breadcrumb */}
       <Breadcrumb items={[{ label: t('nav.about'), path: "/about" }]} />
 
@@ -48,6 +63,8 @@ const About = () => {
         subtitle={t('pages.about.subtitle')}
         backgroundImage="/images/human-rights-day-felicitation-2018.jpg"
       />
+
+      <QuickFacts />
 
       {/* Section 2: Who We Are */}
       <section className="py-16 sm:py-20 bg-white border-b border-brand-border">
@@ -496,6 +513,9 @@ const About = () => {
           </div>
         </div>
       </section>
+
+      {/* FAQ Section */}
+      <FaqSection faqs={aboutFaqs} />
 
       {/* Section 9: Call to Action */}
       <section className="py-16 emerald-band text-white text-center">

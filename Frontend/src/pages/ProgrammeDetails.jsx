@@ -1,5 +1,7 @@
 import React, { useEffect } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
+import SeoHead from '../components/common/SeoHead';
+import { buildBreadcrumbSchema, buildWebPageSchema } from '../seo/schema';
 import Breadcrumb from '../components/common/Breadcrumb';
 import Button from '../components/common/Button';
 import { programmes } from '../data/programmes';
@@ -27,8 +29,7 @@ const ProgrammeDetails = () => {
   const programme = programmes.find(p => p.slug === slug);
 
   useEffect(() => {
-    if (programme) {
-      document.title = `${programme.title} | AMWSI Programmes`;
+    if (programme && typeof window !== 'undefined') {
       window.scrollTo(0, 0);
     }
   }, [programme]);
@@ -38,9 +39,24 @@ const ProgrammeDetails = () => {
   }
 
   const Icon = categoryIcons[programme.category] || Users;
+  const pageTitle = `${programme.title} | AMWSI`;
+  const pagePath = `/programmes/${programme.slug}`;
 
   return (
     <div className="bg-[#FBFCF7] min-h-screen">
+      <SeoHead
+        title={pageTitle}
+        description={programme.overview}
+        path={pagePath}
+        image={programme.heroImage}
+        jsonLd={[
+          buildWebPageSchema({ type: "WebPage", title: pageTitle, description: programme.overview, path: pagePath }),
+          buildBreadcrumbSchema([
+            { label: "Programmes", path: "/programmes" },
+            { label: programme.title, path: pagePath }
+          ])
+        ]}
+      />
       <Breadcrumb
         items={[
           { label: "Programmes", path: "/programmes" },
@@ -204,6 +220,33 @@ const ProgrammeDetails = () => {
                       {p.title}
                     </Link>
                   ))}
+                </div>
+              </div>
+
+              {/* Related Campaigns & Media Archive */}
+              <div className="bg-brand-cream/50 rounded-3xl p-6 border border-brand-border space-y-3">
+                <h4 className="font-heading font-bold text-xs uppercase tracking-wider text-brand-dark">
+                  Related Campaigns &amp; Media
+                </h4>
+                <div className="space-y-2 text-xs font-semibold">
+                  <Link
+                    to="/campaigns/amu-kishanganj-centre"
+                    className="block p-3 rounded-xl bg-white border border-brand-border hover:border-brand-deep transition-all text-brand-dark hover:text-brand-deep"
+                  >
+                    AMU Kishanganj Centre Higher Education Advocacy
+                  </Link>
+                  <Link
+                    to="/campaigns/covid-19-public-health-awareness"
+                    className="block p-3 rounded-xl bg-white border border-brand-border hover:border-brand-deep transition-all text-brand-dark hover:text-brand-deep"
+                  >
+                    COVID-19 Public Health Awareness Campaign
+                  </Link>
+                  <Link
+                    to="/news/the-way-forward-in-covid-19-era"
+                    className="block p-3 rounded-xl bg-white border border-brand-border hover:border-brand-deep transition-all text-brand-dark hover:text-brand-deep"
+                  >
+                    Article: The Way Forward in COVID-19 Era
+                  </Link>
                 </div>
               </div>
 

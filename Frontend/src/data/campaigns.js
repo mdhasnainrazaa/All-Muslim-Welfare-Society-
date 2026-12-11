@@ -8,7 +8,7 @@
  * - No political party affiliation or endorsement is implied.
  */
 
-import { CONTENT_STATUS } from './organisation';
+import { CONTENT_STATUS } from './organisation.js';
 
 export const campaigns = [
   {
@@ -84,7 +84,7 @@ export const campaigns = [
     category: "Public Health & Relief",
     status: CONTENT_STATUS.RESEARCH,
     featured: false,
-    bannerImage: "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=1200&q=80",
+    bannerImage: "/images/covid-19-health-awareness.webp",
     summary: "During the peak waves of the COVID-19 pandemic in 2020–2021, public health awareness, countering misinformation, and advocating for rural healthcare infrastructure were paramount concerns addressed in published articles and community appeals.",
     historicalDisclaimer: "Historical public awareness initiative conducted during the pandemic era. Information reflects contemporary publications from 2021.",
     timeline: [

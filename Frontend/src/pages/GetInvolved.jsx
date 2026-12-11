@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
+import SeoHead from '../components/common/SeoHead';
+import { buildBreadcrumbSchema, buildWebPageSchema } from '../seo/schema';
 import Breadcrumb from '../components/common/Breadcrumb';
 import PageHero from '../components/common/PageHero';
 import Button from '../components/common/Button';
@@ -43,13 +45,15 @@ const GetInvolved = () => {
   const [mStep, setMStep] = useState(1);
 
   useEffect(() => {
-    document.title = 'Get Involved | All Muslim Welfare Society India (AMWSI)';
     if (location.hash === '#membership') {
       setActiveTab('membership');
     } else if (location.hash === '#volunteer') {
       setActiveTab('volunteer');
     }
   }, [location.hash]);
+
+  const title = "Get Involved | AMWSI";
+  const description = "Join All Muslim Welfare Society India (AMWSI) as a volunteer or community member to support education, healthcare awareness, and grassroots welfare.";
 
   // Volunteer Form State
   const [vFormData, setVFormData] = useState({
@@ -159,6 +163,15 @@ const GetInvolved = () => {
 
   return (
     <div className="bg-[#FBFCF7] min-h-screen">
+      <SeoHead
+        title={title}
+        description={description}
+        path="/get-involved"
+        jsonLd={[
+          buildWebPageSchema({ type: "WebPage", title, description, path: "/get-involved" }),
+          buildBreadcrumbSchema([{ label: "Get Involved", path: "/get-involved" }])
+        ]}
+      />
       <Breadcrumb items={[{ label: t('nav.getInvolved'), path: '/get-involved' }]} />
 
       <PageHero

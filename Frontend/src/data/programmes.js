@@ -7,7 +7,7 @@
  * - No invented beneficiary counts or fake statistics.
  */
 
-import { CONTENT_STATUS } from './organisation';
+import { CONTENT_STATUS } from './organisation.js';
 
 export const programmes = [
   {

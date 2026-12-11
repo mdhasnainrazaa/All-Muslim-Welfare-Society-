@@ -1,5 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
+import SeoHead from '../components/common/SeoHead';
+import { buildBreadcrumbSchema, buildWebPageSchema, buildFaqSchema } from '../seo/schema';
+import { getFaqsByIds, donateFaqIds } from '../data/faqs';
+import FaqSection from '../components/common/FaqSection';
 import Breadcrumb from '../components/common/Breadcrumb';
 import PageHero from '../components/common/PageHero';
 import SectionHeading from '../components/common/SectionHeading';
@@ -40,10 +44,9 @@ const Donate = () => {
   const [donorPhone, setDonorPhone] = useState("");
   const [consentChecked, setConsentChecked] = useState(false);
   const [simulatedStatus, setSimulatedStatus] = useState("idle");
-
-  useEffect(() => {
-    document.title = "Support Our Mission (Donation UI) | AMWSI";
-  }, []);
+  const title = "Support Our Mission | AMWSI";
+  const description = "Support All Muslim Welfare Society India (AMWSI) in advancing education, healthcare awareness, and community welfare through domestic contributions.";
+  const donateFaqs = getFaqsByIds(donateFaqIds);
 
   const effectiveAmount = customAmount ? parseFloat(customAmount) || 0 : amount;
 
@@ -61,6 +64,16 @@ const Donate = () => {
 
   return (
     <div className="bg-[#FBFCF7] min-h-screen">
+      <SeoHead
+        title={title}
+        description={description}
+        path="/donate"
+        jsonLd={[
+          buildWebPageSchema({ type: "WebPage", title, description, path: "/donate" }),
+          buildBreadcrumbSchema([{ label: "Donate", path: "/donate" }]),
+          buildFaqSchema(donateFaqs)
+        ]}
+      />
       <Breadcrumb items={[{ label: t('nav.donateNow'), path: "/donate" }]} />
 
       <PageHero
@@ -376,6 +389,8 @@ const Donate = () => {
           </div>
         </div>
       </section>
+
+      <FaqSection faqs={donateFaqs} heading="Contribution & Compliance FAQs" />
     </div>
   );
 };

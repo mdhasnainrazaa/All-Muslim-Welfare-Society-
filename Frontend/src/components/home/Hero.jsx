@@ -16,11 +16,18 @@ const Hero = () => {
   return (
     <section className="relative overflow-hidden bg-[#FBFCF7] pt-12 pb-16 sm:pt-16 sm:pb-24 lg:py-24 border-b border-[#DCE8E0] min-h-[540px] flex items-center">
       {/* Full-Bleed Madina Background Image */}
-      <img
-        src="/images/madina-hero.jpg"
-        alt="Al-Masjid an-Nabawi, Madina"
-        className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
-      />
+      <picture>
+        <source srcSet="/images/madina-hero.webp" type="image/webp" />
+        <img
+          src="/images/madina-hero.jpg"
+          alt="Al-Masjid an-Nabawi, Madina"
+          width={1920}
+          height={1280}
+          fetchpriority="high"
+          decoding="async"
+          className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
+        />
+      </picture>
 
       {/* Directional Ivory-Mint Scrim for Text Legibility & Seamless Fade */}
       <div

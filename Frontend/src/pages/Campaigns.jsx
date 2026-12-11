@@ -1,6 +1,8 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
+import SeoHead from '../components/common/SeoHead';
+import { buildBreadcrumbSchema, buildWebPageSchema } from '../seo/schema';
 import Breadcrumb from '../components/common/Breadcrumb';
 import PageHero from '../components/common/PageHero';
 import SectionHeading from '../components/common/SectionHeading';
@@ -10,13 +12,21 @@ import { Landmark, Calendar, ArrowRight, ShieldCheck, Info } from 'lucide-react'
 
 const Campaigns = () => {
   const { t } = useLanguage();
-
-  useEffect(() => {
-    document.title = "Our Campaigns | All Muslim Welfare Society India (AMWSI)";
-  }, []);
+  const title = "Our Campaigns | AMWSI";
+  const description = "Explore AMWSI historical advocacy campaigns including the AMU Kishanganj Centre higher education movement and COVID-19 public health awareness.";
 
   return (
     <div className="bg-[#FBFCF7] min-h-screen">
+      <SeoHead
+        title={title}
+        description={description}
+        path="/campaigns"
+        image="/images/amu-kishanganj-delegation-outdoor.jpg"
+        jsonLd={[
+          buildWebPageSchema({ type: "CollectionPage", title, description, path: "/campaigns" }),
+          buildBreadcrumbSchema([{ label: "Campaigns", path: "/campaigns" }])
+        ]}
+      />
       <Breadcrumb items={[{ label: t('nav.campaigns'), path: "/campaigns" }]} />
 
       <PageHero

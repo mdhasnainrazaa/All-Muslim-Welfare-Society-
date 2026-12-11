@@ -1,5 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
+import SeoHead from '../components/common/SeoHead';
+import { SITE_URL } from '../config/seo';
+import { buildArticleSchema, buildBreadcrumbSchema } from '../seo/schema';
 import Breadcrumb from '../components/common/Breadcrumb';
 import Button from '../components/common/Button';
 import { articles } from '../data/articles';
@@ -25,8 +28,7 @@ const ArticleDetails = () => {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    if (article) {
-      document.title = `${article.title} | AMWSI Archive`;
+    if (article && typeof window !== 'undefined') {
       window.scrollTo(0, 0);
     }
   }, [article]);
@@ -35,10 +37,16 @@ const ArticleDetails = () => {
     return <Navigate to="/news" replace />;
   }
 
+  const pagePath = `/news/${article.slug}`;
+  const canonicalArticleUrl = `${SITE_URL}${pagePath}`;
+  const pageTitle = `${article.title} | AMWSI`;
+
   const handleCopyLink = () => {
-    navigator.clipboard.writeText(window.location.href);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
+    if (typeof navigator !== 'undefined' && navigator.clipboard) {
+      navigator.clipboard.writeText(canonicalArticleUrl);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    }
   };
 
   const relatedArticles = articles
@@ -47,6 +55,23 @@ const ArticleDetails = () => {
 
   return (
     <div className={`bg-[#FBFCF7] min-h-screen ${article.isRtl ? 'rtl' : ''}`}>
+      <SeoHead
+        title={pageTitle}
+        description={article.summary}
+        path={pagePath}
+        image={article.image}
+        type="article"
+        publishedTime={article.publishedDate}
+        modifiedTime={article.publishedDate}
+        author={article.author?.name}
+        jsonLd={[
+          buildArticleSchema(article),
+          buildBreadcrumbSchema([
+            { label: "News & Archive", path: "/news" },
+            { label: article.title, path: pagePath }
+          ])
+        ]}
+      />
       <Breadcrumb
         items={[
           { label: "News & Media", path: "/news" },
@@ -179,7 +204,7 @@ const ArticleDetails = () => {
                   </button>
 
                   <a
-                    href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`}
+                    href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(canonicalArticleUrl)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="p-2 rounded-lg bg-brand-cream hover:bg-brand-border text-brand-dark transition-colors border border-brand-border"
@@ -189,7 +214,7 @@ const ArticleDetails = () => {
                   </a>
 
                   <a
-                    href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(article.title)}`}
+                    href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(canonicalArticleUrl)}&text=${encodeURIComponent(article.title)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="p-2 rounded-lg bg-brand-cream hover:bg-brand-border text-brand-dark transition-colors border border-brand-border"
